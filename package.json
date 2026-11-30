@@ -1,0 +1,8 @@
+{
+  "name": "kus-quant-terminal",
+  "version": "2.0.0",
+  "description": "한·미 토탈 증권종목분석 터미널 (천하무적 4대장 + 5대 군단 100점 모듈형 스코어링)",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

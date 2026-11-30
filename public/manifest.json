@@ -1,0 +1,18 @@
+{
+  "name": "K-US QUANT LAB | 한·미 토탈 증권분석",
+  "short_name": "K-US 퀀트",
+  "description": "천하무적 4대장 및 5대 군단 100점 한·미 실시간 증권종목분석 터미널",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%23090d16'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%23eab308' stroke-width='16'/%3E%3Cpath d='M110 340 L195 255 L265 300 L395 155' fill='none' stroke='%2322c55e' stroke-width='28' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='395' cy='155' r='22' fill='%23eab308'/%3E%3Ctext x='256' y='430' text-anchor='middle' fill='%23f8fafc' font-family='sans-serif' font-weight='bold' font-size='54'%3EK-US 4대장%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
