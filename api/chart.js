@@ -1,17 +1,20 @@
 // Vercel Serverless Function: /api/chart
-// 한·미 전 종목 실제 일봉 OHLCV 및 실시간/최신 현재가 조회 API
-// 1순위: Yahoo Finance v8 Chart (query1 / query2 이중화 + .KS/.KQ 자동 판별)
-// 2순위(한국종목 백업): 네이버 금융 fchart 일봉 데이터 + 실시간 현재가 보정
+// 한·미 전 종목 실제 일봉 OHLCV(최소 2년치) 및 정확한 전일 대비 등락률 조회 API
+// 수정 사항:
+// 1. 기본 조회 기간(range)을 '2y'(2년치 일봉)로 상향하여 87일 WMA + 3중 EMA 안정화 보장
+// 2. 전일 종가(prevClose)를 1~2년 전 chartPreviousClose가 아닌 실제 어제 종가(candles[n-2].close)로 교정
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 
-async function fetchYahooChart(symbol, range = '1y') {
+async function fetchYahooChart(symbol, range = '2y') {
   const hosts = ['query1.finance.yahoo.com', 'query2.finance.yahoo.com'];
+  // TEWMA(50/87) 3중 EMA 안정화를 위해 최소 2y(약 500거래일) 확보
+  const effectiveRange = ['2y', '5y', 'max'].includes(range) ? range : '2y';
   let lastErr = null;
 
   for (const host of hosts) {
     try {
-      const url = `https://${host}/v8/finance/chart/${encodeURIComponent(symbol)}?interval=1d&range=${encodeURIComponent(range)}&includePrePost=false`;
+      const url = `https://${host}/v8/finance/chart/${encodeURIComponent(symbol)}?interval=1d&range=${encodeURIComponent(effectiveRange)}&includePrePost=false`;
       const resp = await fetch(url, {
         headers: {
           'User-Agent': UA,
@@ -38,6 +41,9 @@ async function fetchYahooChart(symbol, range = '1y') {
       const closes = quote.close || [];
       const volumes = quote.volume || [];
 
+      const isKR = symbol.endsWith('.KS') || symbol.endsWith('.KQ');
+      const offsetMs = isKR ? 9 * 3600 * 1000 : -4 * 3600 * 1000;
+
       const candles = [];
       for (let i = 0; i < timestamps.length; i++) {
         const c = closes[i];
@@ -48,9 +54,6 @@ async function fetchYahooChart(symbol, range = '1y') {
         if (c == null || o == null || h == null || l == null || Number.isNaN(c)) continue;
 
         const dt = new Date(timestamps[i] * 1000);
-        // KST/UTC date string YYYY-MM-DD
-        const isKR = symbol.endsWith('.KS') || symbol.endsWith('.KQ');
-        const offsetMs = isKR ? 9 * 3600 * 1000 : -4 * 3600 * 1000;
         const localDt = new Date(dt.getTime() + offsetMs);
         const dateStr = localDt.toISOString().slice(0, 10);
 
@@ -64,7 +67,6 @@ async function fetchYahooChart(symbol, range = '1y') {
         };
 
         if (candles.length > 0 && candles[candles.length - 1].date === dateStr) {
-          // Merge duplicate same-day bar if Yahoo emits an intraday tick alongside daily close
           const prev = candles[candles.length - 1];
           prev.high = Math.max(prev.high, bar.high);
           prev.low = Math.min(prev.low, bar.low);
@@ -75,35 +77,52 @@ async function fetchYahooChart(symbol, range = '1y') {
         }
       }
 
-      if (candles.length < 30) {
-        lastErr = new Error('Insufficient candle history');
+      // 87일 WMA + 20일 안정화(최소 107봉) 검증
+      if (candles.length < 107) {
+        lastErr = new Error(`Insufficient candle history (${candles.length} bars)`);
         continue;
       }
 
-      // Sync latest live regularMarketPrice onto the final bar if available
+      // 실시간 장중 현재가 동기화 (새로운 거래일이면 일봉 추가, 동일 날짜면 마지막 봉 갱신)
       const livePrice = Number(meta.regularMarketPrice);
       if (!Number.isNaN(livePrice) && livePrice > 0) {
         const lastBar = candles[candles.length - 1];
-        lastBar.close = livePrice;
-        if (meta.regularMarketDayHigh && Number(meta.regularMarketDayHigh) > 0) {
-          lastBar.high = Math.max(lastBar.high, Number(meta.regularMarketDayHigh));
-        }
-        if (meta.regularMarketDayLow && Number(meta.regularMarketDayLow) > 0) {
-          lastBar.low = Math.min(lastBar.low, Number(meta.regularMarketDayLow));
-        }
-        if (meta.regularMarketVolume && Number(meta.regularMarketVolume) > 0) {
-          lastBar.volume = Math.max(lastBar.volume, Number(meta.regularMarketVolume));
+        const marketTs = Number(meta.regularMarketTime);
+        const liveDateStr = (!Number.isNaN(marketTs) && marketTs > 0)
+          ? new Date(marketTs * 1000 + offsetMs).toISOString().slice(0, 10)
+          : lastBar.date;
+
+        if (liveDateStr > lastBar.date) {
+          candles.push({
+            date: liveDateStr,
+            open: Number(meta.regularMarketOpen || livePrice),
+            high: Number(meta.regularMarketDayHigh || livePrice),
+            low: Number(meta.regularMarketDayLow || livePrice),
+            close: livePrice,
+            volume: Number(meta.regularMarketVolume || 0)
+          });
+        } else {
+          lastBar.close = livePrice;
+          if (meta.regularMarketDayHigh && Number(meta.regularMarketDayHigh) > 0) {
+            lastBar.high = Math.max(lastBar.high, Number(meta.regularMarketDayHigh));
+          }
+          if (meta.regularMarketDayLow && Number(meta.regularMarketDayLow) > 0) {
+            lastBar.low = Math.min(lastBar.low, Number(meta.regularMarketDayLow));
+          }
+          if (meta.regularMarketVolume && Number(meta.regularMarketVolume) > 0) {
+            lastBar.volume = Math.max(lastBar.volume, Number(meta.regularMarketVolume));
+          }
         }
       }
 
+      // [버그 수정] 1~2년 전 기준가(chartPreviousClose)가 아닌 바로 어제 종가(candles[n-2].close)로 등락 계산
       const lastBar = candles[candles.length - 1];
       const prevBar = candles.length >= 2 ? candles[candles.length - 2] : lastBar;
-      const prevClose = Number(meta.chartPreviousClose || meta.previousClose || prevBar.close);
-      const price = !Number.isNaN(livePrice) && livePrice > 0 ? livePrice : lastBar.close;
+      const prevClose = prevBar.close;
+      const price = lastBar.close;
       const change = price - prevClose;
       const changePct = prevClose ? (change / prevClose) * 100 : 0;
 
-      const isKR = symbol.endsWith('.KS') || symbol.endsWith('.KQ');
       const displayCode = isKR ? symbol.split('.')[0] : symbol;
 
       return {
@@ -118,7 +137,7 @@ async function fetchYahooChart(symbol, range = '1y') {
         change,
         changePct,
         updatedAt: new Date().toISOString(),
-        source: 'YAHOO_LIVE',
+        source: 'YAHOO_LIVE_2Y',
         candles
       };
     } catch (e) {
@@ -129,7 +148,8 @@ async function fetchYahooChart(symbol, range = '1y') {
 }
 
 async function fetchNaverKRChart(code) {
-  const url = `https://fchart.stock.naver.com/sise.nhn?symbol=${encodeURIComponent(code)}&timeframe=day&count=260&requestType=0`;
+  // 2년치(약 520거래일) 일봉 데이터 요청
+  const url = `https://fchart.stock.naver.com/sise.nhn?symbol=${encodeURIComponent(code)}&timeframe=day&count=520&requestType=0`;
   const resp = await fetch(url, {
     headers: { 'User-Agent': UA, 'Referer': 'https://finance.naver.com/' }
   });
@@ -156,14 +176,14 @@ async function fetchNaverKRChart(code) {
     }
   }
 
-  if (candles.length < 30) {
+  if (candles.length < 107) {
     throw new Error('Naver fchart returned insufficient candles');
   }
 
-  // Extract Korean stock name from XML attribute if present
   const nameMatch = xmlText.match(/name="([^"]+)"/);
   const stockName = nameMatch ? nameMatch[1] : code;
 
+  // 어제 종가(candles[n-2].close) 기준 당일 등락 계산
   const lastBar = candles[candles.length - 1];
   const prevBar = candles.length >= 2 ? candles[candles.length - 2] : lastBar;
   const price = lastBar.close;
@@ -183,7 +203,7 @@ async function fetchNaverKRChart(code) {
     change,
     changePct,
     updatedAt: new Date().toISOString(),
-    source: 'NAVER_KR_LIVE',
+    source: 'NAVER_KR_LIVE_2Y',
     candles
   };
 }
@@ -195,13 +215,12 @@ module.exports = async function handler(req, res) {
 
   const rawSymbol = String((req.query && req.query.symbol) || '').trim().toUpperCase();
   const customName = String((req.query && req.query.name) || '').trim();
-  const range = String((req.query && req.query.range) || '1y').trim();
+  const range = String((req.query && req.query.range) || '2y').trim();
 
   if (!rawSymbol) {
     return res.status(400).json({ ok: false, error: 'Missing symbol parameter' });
   }
 
-  // Build candidate symbols (handles 6-digit Korean codes without .KS/.KQ suffix)
   const candidates = [];
   if (/^\d{6}$/.test(rawSymbol)) {
     candidates.push(`${rawSymbol}.KS`, `${rawSymbol}.KQ`);
@@ -223,7 +242,6 @@ module.exports = async function handler(req, res) {
     }
   }
 
-  // Fallback to Naver Finance fchart for Korean 6-digit codes
   if (!payload) {
     const krCodeMatch = rawSymbol.match(/^(\d{6})(?:\.K[SQ])?$/);
     if (krCodeMatch) {

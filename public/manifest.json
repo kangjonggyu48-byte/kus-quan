@@ -1,7 +1,7 @@
 {
   "name": "K-US QUANT LAB | 한·미 토탈 증권분석",
   "short_name": "K-US 퀀트",
-  "description": "천하무적 4대장 및 5대 군단 100점 한·미 실시간 증권종목분석 터미널",
+  "description": "천하무적 4대장(TEWMA 50/87 하이브리드) 및 5대 군단 100점 한·미 실시간 증권종목분석 터미널",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#090d16",

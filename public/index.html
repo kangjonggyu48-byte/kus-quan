@@ -23,7 +23,6 @@
       font-family: 'JetBrains Mono', monospace;
       font-variant-numeric: tabular-nums;
     }
-    /* Prevent mobile auto-zoom on input focus */
     input, select, textarea {
       font-size: 16px !important;
     }
@@ -57,9 +56,9 @@
           <div>
             <div class="flex items-center gap-1.5">
               <span class="font-black text-sm tracking-tight text-white">K-US QUANT LAB</span>
-              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30">천하무적 4대장</span>
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30">천하무적 4대장 v2.1</span>
             </div>
-            <p class="text-[11px] text-slate-400 leading-none mt-0.5">한·미 전종목 실시간 시세 &amp; 5대 군단 100점 엔진</p>
+            <p class="text-[11px] text-slate-400 leading-none mt-0.5">TEWMA 50/87 하이브리드 &amp; 5대 군단 100점 엔진</p>
           </div>
         </div>
 
@@ -120,22 +119,21 @@
   <!-- Main Content Area -->
   <main class="max-w-5xl mx-auto px-3 pt-3 space-y-3">
 
-    <!-- Offline/Local Preview Warning Banner (hidden when /api/chart succeeds) -->
+    <!-- Offline/Local Preview Warning Banner -->
     <div id="offlineNotice" class="hidden rounded-xl bg-amber-500/10 border border-amber-500/40 p-3 text-xs text-amber-200">
       <div class="font-bold text-amber-300 mb-0.5">⚠️ 현재 로컬 미리보기 모드입니다 (백엔드 API 미연결)</div>
-      <p class="text-amber-200/85 leading-relaxed">Vercel에 배포하면 <code class="bg-slate-900 px-1 rounded">/api/search</code>와 <code class="bg-slate-900 px-1 rounded">/api/chart</code>가 자동 작동하여 한·미 전종목 실제 현재가와 일봉이 즉시 반영됩니다.</p>
+      <p class="text-amber-200/85 leading-relaxed">Vercel에 배포하면 <code class="bg-slate-900 px-1 rounded">/api/search</code>와 <code class="bg-slate-900 px-1 rounded">/api/chart</code>가 2년치(2y) 실제 일봉과 전일 대비 정확한 등락률을 즉시 반영합니다.</p>
     </div>
 
     <!-- TAB 1: SINGLE STOCK DEEP ANALYSIS -->
     <section id="tab-analyze" class="space-y-3">
-      <!-- Stock Quote Header Card -->
       <div class="glass-card rounded-2xl p-3.5">
         <div class="flex items-start justify-between gap-2">
           <div>
             <div class="flex items-center gap-1.5 flex-wrap">
               <span id="stockMarketBadge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30">KOSPI</span>
               <span id="stockCodeText" class="font-mono-num text-xs text-slate-400">005930</span>
-              <span id="dataSourceTag" class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">YAHOO_LIVE</span>
+              <span id="dataSourceTag" class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">YAHOO_LIVE_2Y</span>
             </div>
             <h1 id="stockNameTitle" class="text-xl font-black text-white mt-1 tracking-tight">삼성전자</h1>
           </div>
@@ -158,10 +156,9 @@
               <span id="currentPriceText" class="font-mono-num text-2xl sm:text-3xl font-black text-white">-</span>
               <span id="priceChangeText" class="font-mono-num text-sm font-bold text-slate-400">-</span>
             </div>
-            <div id="lastUpdatedText" class="text-[11px] text-slate-400 mt-0.5">시세 수신 대기 중...</div>
+            <div id="lastUpdatedText" class="text-[11px] text-slate-400 mt-0.5">2년치 일봉 데이터 수신 대기 중...</div>
           </div>
 
-          <!-- Total 100-Point Quant Score Pill -->
           <div class="flex items-center gap-2.5 bg-slate-950/80 border border-amber-500/35 rounded-xl px-3 py-2">
             <div>
               <div class="text-[10px] font-bold text-amber-400 uppercase tracking-wider">5대 군단 종합점수</div>
@@ -185,28 +182,24 @@
           <span id="bigFourSummaryBadge" class="text-xs font-black px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300">0 / 4 돌파</span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="bigFourCardsGrid">
-          <!-- Populated dynamically -->
-        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="bigFourCardsGrid"></div>
       </div>
 
       <!-- 3-Pane Touch Interactive Quant Chart -->
       <div class="glass-card rounded-2xl p-3">
         <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
           <div class="flex items-center gap-2 text-[11px] font-semibold">
-            <span class="text-amber-400">● TEMA(20)</span>
+            <span class="text-amber-400">● TEWMA(50/87)</span>
             <span class="text-cyan-400">● HMA</span>
             <span class="text-purple-400">● MA(50)</span>
             <span class="text-slate-400">┄ BB(20,2)</span>
           </div>
           <div class="flex items-center gap-1 bg-slate-950 p-0.5 rounded-lg border border-slate-800">
-            <button data-range="6mo" class="range-btn px-2 py-1 text-[11px] font-bold rounded text-slate-400">6개월</button>
-            <button data-range="1y" class="range-btn px-2 py-1 text-[11px] font-bold rounded bg-amber-500/20 text-amber-300">1년</button>
-            <button data-range="2y" class="range-btn px-2 py-1 text-[11px] font-bold rounded text-slate-400">2년</button>
+            <button data-range="2y" class="range-btn px-2 py-1 text-[11px] font-bold rounded bg-amber-500/20 text-amber-300">2년(표준)</button>
+            <button data-range="5y" class="range-btn px-2 py-1 text-[11px] font-bold rounded text-slate-400">5년</button>
           </div>
         </div>
 
-        <!-- Touch Crosshair HUD -->
         <div id="chartCrosshairHud" class="bg-slate-950/90 border border-slate-800 rounded-lg px-2.5 py-1.5 mb-2 text-[11px] font-mono-num text-slate-300 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
           <span id="hudDate" class="text-amber-300 font-bold">차트를 터치/드래그하면 봉별 수치가 표시됩니다</span>
           <span id="hudOhlc">-</span>
@@ -234,16 +227,15 @@
         <div class="flex items-center justify-between gap-2 mb-2">
           <div>
             <h2 class="text-sm font-black text-white">🔍 한·미 실시간 조립식 조건 스캐너</h2>
-            <p class="text-[11px] text-slate-400 mt-0.5">관심종목 및 한·미 핵심 주도주의 실제 일봉을 실시간 수신해 4대장 조건을 교차 스캔합니다.</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">관심종목의 2년치(2y) 실제 일봉을 수신해 TEWMA(50/87) 및 4대장 조건을 교차 스캔합니다.</p>
           </div>
           <button id="runScannerBtn" type="button" class="shrink-0 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs shadow-lg shadow-amber-500/20">
             ⚡ 실시간 스캔 실행
           </button>
         </div>
 
-        <!-- Condition Filter Blocks -->
         <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-800/80" id="scannerFilterChips">
-          <button data-filter="c1" class="scan-chip px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700">1대장 TEMA추세</button>
+          <button data-filter="c1" class="scan-chip px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700">1대장 TEWMA(50/87)</button>
           <button data-filter="c2" class="scan-chip px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700">2대장 스퀴즈돌파</button>
           <button data-filter="c3" class="scan-chip px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700">3대장 HMA타점</button>
           <button data-filter="c4" class="scan-chip px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700">4대장 오더플로우</button>
@@ -252,7 +244,7 @@
       </div>
 
       <div id="scannerProgressBox" class="hidden glass-card rounded-xl p-3 text-xs text-amber-300 font-semibold">
-        실시간 일봉 데이터 수집 및 4대장 수식 연산 중... (<span id="scannerProgressText">0/0</span>)
+        2년치 일봉 데이터 수집 및 4대장 수식 연산 중... (<span id="scannerProgressText">0/0</span>)
       </div>
 
       <div id="scannerResultsContainer" class="space-y-2"></div>
@@ -263,10 +255,9 @@
       <div class="glass-card rounded-2xl p-3.5">
         <h2 class="text-sm font-black text-white">🧩 5대 군단 확장 슬롯 (필살기 #18 ~ #50)</h2>
         <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">
-          기본 탑재된 [천하무적 4대장] 외에 오빠가 앞으로 추가할 필살기 #18~#50 수식을 군단별로 ON/OFF 하거나 메모·조건을 등록해 100점 만점 스코어링에 즉시 반영할 수 있습니다.
+          확정된 [천하무적 4대장] 외에 앞으로 추가할 필살기 #18~#50 수식을 군단별로 ON/OFF 하거나 조건을 등록해 관리할 수 있습니다.
         </p>
 
-        <!-- Quick Slot Adder -->
         <div class="mt-3 pt-3 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-4 gap-2">
           <select id="newSlotCorps" class="bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white">
             <option value="trend">1군단: 추세 (Trend)</option>
@@ -289,9 +280,6 @@
   </main>
 
   <script>
-    // =========================================================================
-    // 1. STATE & WATCHLIST MANAGEMENT
-    // =========================================================================
     const DEFAULT_FAVORITES = [
       { symbol: '005930.KS', displayCode: '005930', name: '삼성전자', market: 'KOSPI', currency: 'KRW' },
       { symbol: '005680.KS', displayCode: '005680', name: '삼영전자', market: 'KOSPI', currency: 'KRW' },
@@ -307,20 +295,20 @@
 
     let favorites = JSON.parse(localStorage.getItem('kus_favorites_v2') || 'null') || DEFAULT_FAVORITES;
     let currentStock = favorites[0];
-    let currentRange = '1y';
+    // [수정 요구사항 1] 최소 2년치("2y") 일봉 기본 수집
+    let currentRange = '2y';
     let currentPayload = null;
     let currentAnalysis = null;
     let activeScanFilters = new Set(['score70']);
 
-    // 5 Corps Modular Registry (#1~#4 Big Four + #18~#50 Extensible Slots)
     const DEFAULT_MODULES = [
-      { id: 'bf_1', code: '제1대장', corps: 'trend', name: '숲 - TEMA(20) 추세 엔진', formula: 'T1 = Tema(C,20); T1 > T1(1)', weight: 25, enabled: true, core: true },
+      { id: 'bf_1', code: '제1대장', corps: 'trend', name: '숲 - TEWMA 하이브리드 (LEN=50, MULTI=1.75)', formula: 'TEWMA = (TEWMA1(50) + TEWMA2(87)) / 2; TEWMA > TEWMA(1)', weight: 25, enabled: true, core: true },
       { id: 'bf_2', code: '제2대장', corps: 'volatility', name: '기 - Smart Squeeze 변동성 스나이퍼', formula: 'BW_Pct > BW_Down & BW_Pct > BW_Pct(1) & C > MA(C,50) & C > O & V > MA(V,20)', weight: 20, enabled: true, core: true },
       { id: 'bf_3', code: '제3대장', corps: 'entry', name: '타점 - Hull 퍼펙트 콤보', formula: 'CROSSUP(C, HMA) & ((nRes<0 & nRes>nRes(1)) OR nRes>0) & OBV > OBV(1)', weight: 25, enabled: true, core: true },
       { id: 'bf_4', code: '제4대장', corps: 'flow', name: '검증 - Smart Order Flow 갭상승 보완형', formula: 'NormOF > 0 & NormOF > NormOF(1)', weight: 20, enabled: true, core: true },
       { id: 'sp_18', code: '필살기 #18', corps: 'peak', name: '고점판독 - 이격도·과열 방어 필터', formula: 'C / MA(C,20) * 100 < 118 (단기 과열 이격 방어)', weight: 10, enabled: true, core: false }
     ];
-    let customModules = JSON.parse(localStorage.getItem('kus_modules_v2') || 'null') || DEFAULT_MODULES;
+    let customModules = JSON.parse(localStorage.getItem('kus_modules_v21') || 'null') || DEFAULT_MODULES;
 
     const CORPS_META = {
       trend: { title: '1군단 · 추세 (Trend)', color: 'text-amber-400', bar: 'bg-amber-400', maxPts: 25 },
@@ -330,9 +318,6 @@
       peak: { title: '5군단 · 고점판독 (Peak Guard)', color: 'text-rose-400', bar: 'bg-rose-400', maxPts: 10 }
     };
 
-    // =========================================================================
-    // 2. EXACT [천하무적 4대장] MATHEMATICAL FORMULA ENGINE
-    // =========================================================================
     function calcSMA(arr, len) {
       const out = new Array(arr.length).fill(null);
       let sum = 0;
@@ -347,8 +332,7 @@
     function calcSTDEV(arr, len) {
       const out = new Array(arr.length).fill(null);
       for (let i = len - 1; i < arr.length; i++) {
-        let sum = 0;
-        let valid = true;
+        let sum = 0, valid = true;
         for (let j = 0; j < len; j++) {
           const v = arr[i - j];
           if (v == null || Number.isNaN(v)) { valid = false; break; }
@@ -366,6 +350,7 @@
       return out;
     }
 
+    // pandas.Series.ewm(span=length, adjust=False).mean() 와 100% 동일한 지수이동평균
     function calcEMA(arr, len) {
       const out = new Array(arr.length).fill(null);
       const k = 2 / (len + 1);
@@ -373,31 +358,19 @@
       for (let i = 0; i < arr.length; i++) {
         const v = arr[i];
         if (v == null || Number.isNaN(v)) continue;
-        if (prev === null) {
-          prev = v;
-        } else {
-          prev = v * k + prev * (1 - k);
-        }
+        prev = prev === null ? v : (v * k + prev * (1 - k));
         out[i] = prev;
       }
       return out;
     }
 
-    function calcTEMA(arr, len) {
-      const e1 = calcEMA(arr, len);
-      const e2 = calcEMA(e1, len);
-      const e3 = calcEMA(e2, len);
-      return arr.map((_, i) => (e1[i] != null && e2[i] != null && e3[i] != null)
-        ? (3 * e1[i] - 3 * e2[i] + e3[i])
-        : null);
-    }
-
+    // 파이썬 wavg(series, length) 와 100% 동일한 선형가중이동평균
     function calcWMA(arr, len) {
+      len = Math.trunc(len);
       const out = new Array(arr.length).fill(null);
       const denom = (len * (len + 1)) / 2;
       for (let i = len - 1; i < arr.length; i++) {
-        let num = 0;
-        let valid = true;
+        let num = 0, valid = true;
         for (let j = 0; j < len; j++) {
           const v = arr[i - j];
           if (v == null || Number.isNaN(v)) { valid = false; break; }
@@ -408,23 +381,78 @@
       return out;
     }
 
+    // [교체된 1대장(숲) 정식 엔진] calc_commander1_tewma(close, length=50, multi=1.75)
+    function calcCommander1TEWMA(closeArr, length = 50, multi = 1.75) {
+      const n = closeArr.length;
+      const len1 = Math.trunc(length);           // 50
+      const len2 = Math.trunc(length * multi);   // Math.trunc(50 * 1.75) = 87 (키움 정수 변환 기준)
+
+      if (n < len2 + 20) {
+        return {
+          cond1: false,
+          score1: 0,
+          tewma: new Array(n).fill(null),
+          tewma1: new Array(n).fill(null),
+          tewma2: new Array(n).fill(null)
+        };
+      }
+
+      // 단기 TEWMA1 (50)
+      const wma1 = calcWMA(closeArr, len1);
+      const ema1_1 = calcEMA(wma1, len1);
+      const ema1_2 = calcEMA(ema1_1, len1);
+      const ema1_3 = calcEMA(ema1_2, len1);
+      const tewma1 = closeArr.map((_, i) =>
+        (ema1_1[i] != null && ema1_2[i] != null && ema1_3[i] != null)
+          ? (3 * ema1_1[i] - 3 * ema1_2[i] + ema1_3[i])
+          : null
+      );
+
+      // 장기 TEWMA2 (87)
+      const wma2 = calcWMA(closeArr, len2);
+      const ema2_1 = calcEMA(wma2, len2);
+      const ema2_2 = calcEMA(ema2_1, len2);
+      const ema2_3 = calcEMA(ema2_2, len2);
+      const tewma2 = closeArr.map((_, i) =>
+        (ema2_1[i] != null && ema2_2[i] != null && ema2_3[i] != null)
+          ? (3 * ema2_1[i] - 3 * ema2_2[i] + ema2_3[i])
+          : null
+      );
+
+      // 하이브리드 TEWMA 최종선
+      const tewma = closeArr.map((_, i) =>
+        (tewma1[i] != null && tewma2[i] != null)
+          ? ((tewma1[i] + tewma2[i]) / 2.0)
+          : null
+      );
+
+      const currVal = tewma[n - 1];
+      const prevVal = tewma[n - 2];
+      if (currVal == null || prevVal == null || Number.isNaN(currVal) || Number.isNaN(prevVal)) {
+        return { cond1: false, score1: 0, tewma, tewma1, tewma2 };
+      }
+
+      const cond1 = Boolean(currVal > prevVal);
+      const score1 = cond1 ? 25 : 0;
+      return { cond1, score1, tewma, tewma1, tewma2 };
+    }
+
     function analyzeBigFour(candles) {
       const n = candles.length;
       const C = candles.map(d => d.close);
       const O = candles.map(d => d.open);
       const V = candles.map(d => d.volume);
 
-      // 1. 제1대장: T1 = Tema(C, 20)
-      const T1 = calcTEMA(C, 20);
+      // 1. 제1대장: TEWMA 하이브리드 (LEN=50, MULTI=1.75 -> len2=87)
+      const cmd1 = calcCommander1TEWMA(C, 50, 1.75);
+      const TEWMA = cmd1.tewma;
 
       // 2. 제2대장: Smart Squeeze
       const BB_Mid = calcSMA(C, 20);
       const SD20 = calcSTDEV(C, 20);
       const BB_Up = BB_Mid.map((m, i) => (m != null && SD20[i] != null) ? m + 2 * SD20[i] : null);
       const BB_Down = BB_Mid.map((m, i) => (m != null && SD20[i] != null) ? m - 2 * SD20[i] : null);
-      const BW_Pct = C.map((c, i) => (BB_Up[i] != null && BB_Down[i] != null && c > 0)
-        ? ((BB_Up[i] - BB_Down[i]) * 100 / c)
-        : null);
+      const BW_Pct = C.map((c, i) => (BB_Up[i] != null && BB_Down[i] != null && c > 0) ? ((BB_Up[i] - BB_Down[i]) * 100 / c) : null);
       const BW_Mid = new Array(n).fill(null);
       const BW_SD = calcSTDEV(BW_Pct, 100);
       for (let i = 99; i < n; i++) {
@@ -484,19 +512,12 @@
       const diffOF = C.map((_, i) => (wof5[i] != null && wof10[i] != null) ? (2 * wof5[i] - wof10[i]) : null);
       const H_OF = calcWMA(diffOF, 3);
       const sdOF45 = calcSTDEV(H_OF, 45);
-      const NormOF = H_OF.map((h, i) => (h != null && sdOF45[i] != null && sdOF45[i] > 0)
-        ? (h / (sdOF45[i] * 2))
-        : null);
+      const NormOF = H_OF.map((h, i) => (h != null && sdOF45[i] != null && sdOF45[i] > 0) ? (h / (sdOF45[i] * 2)) : null);
 
-      // Bar-by-bar evaluation
       const bars = candles.map((bar, i) => {
-        const c1 = i > 0 && T1[i] != null && T1[i - 1] != null && T1[i] > T1[i - 1];
+        const c1 = i > 0 && TEWMA[i] != null && TEWMA[i - 1] != null && TEWMA[i] > TEWMA[i - 1];
         const c2 = i > 0 && BW_Pct[i] != null && BW_Down[i] != null && BW_Pct[i - 1] != null && MA50[i] != null && VMA20[i] != null &&
-          (BW_Pct[i] > BW_Down[i]) &&
-          (BW_Pct[i] > BW_Pct[i - 1]) &&
-          (C[i] > MA50[i]) &&
-          (C[i] > O[i]) &&
-          (V[i] > VMA20[i]);
+          (BW_Pct[i] > BW_Down[i]) && (BW_Pct[i] > BW_Pct[i - 1]) && (C[i] > MA50[i]) && (C[i] > O[i]) && (V[i] > VMA20[i]);
         const crossUpHma = i > 0 && HMA[i] != null && HMA[i - 1] != null && C[i] > HMA[i] && C[i - 1] <= HMA[i - 1];
         const nResOk = i > 0 && nRes[i] != null && nRes[i - 1] != null && ((nRes[i] < 0 && nRes[i] > nRes[i - 1]) || nRes[i] > 0);
         const obvOk = i > 0 && OBV[i] > OBV[i - 1];
@@ -504,35 +525,23 @@
         const c4 = i > 0 && NormOF[i] != null && NormOF[i - 1] != null && NormOF[i] > 0 && NormOF[i] > NormOF[i - 1];
 
         return {
-          ...bar,
-          T1: T1[i],
-          BB_Up: BB_Up[i],
-          BB_Mid: BB_Mid[i],
-          BB_Down: BB_Down[i],
-          BW_Pct: BW_Pct[i],
-          BW_Down: BW_Down[i],
-          MA50: MA50[i],
-          VMA20: VMA20[i],
-          HMA: HMA[i],
-          nRes: nRes[i],
-          OBV: OBV[i],
-          NormOF: NormOF[i],
-          c1, c2, c3, c4,
-          crossUpHma, nResOk, obvOk,
+          ...bar, TEWMA: TEWMA[i], BB_Up: BB_Up[i], BB_Mid: BB_Mid[i], BB_Down: BB_Down[i],
+          BW_Pct: BW_Pct[i], BW_Down: BW_Down[i], MA50: MA50[i], VMA20: VMA20[i],
+          HMA: HMA[i], nRes: nRes[i], OBV: OBV[i], NormOF: NormOF[i],
+          c1, c2, c3, c4, crossUpHma, nResOk, obvOk,
           passCount: (c1 ? 1 : 0) + (c2 ? 1 : 0) + (c3 ? 1 : 0) + (c4 ? 1 : 0)
         };
       });
 
       const last = bars[bars.length - 1];
       const prev = bars[bars.length - 2] || last;
-
-      // 5-Corps 100-Point Modular Scoring
       const ma20Val = last.BB_Mid || last.close;
       const disparity = (last.close / ma20Val) * 100;
       const peakSafe = disparity < 118;
 
+      // [수정 요구사항 3] 하락 추세 종목은 반드시 0점(False), TEWMA > TEWMA(1) 인 종목만 25점(True)
       const corpsScores = {
-        trend: last.c1 ? 25 : (last.close > (last.T1 || 0) ? 12 : 0),
+        trend: cmd1.score1,
         volatility: last.c2 ? 20 : ((last.BW_Pct > last.BW_Down ? 7 : 0) + (last.close > (last.MA50 || 0) ? 7 : 0)),
         entry: last.c3 ? 25 : ((last.close > (last.HMA || 0) ? 10 : 0) + (last.nResOk ? 6 : 0) + (last.obvOk ? 4 : 0)),
         flow: last.c4 ? 20 : ((last.NormOF != null && last.NormOF > 0) ? 12 : 0),
@@ -546,14 +555,9 @@
       return { bars, last, prev, corpsScores, totalScore, disparity, peakSafe };
     }
 
-    // =========================================================================
-    // 3. DATA FETCHING (/api/search & /api/chart)
-    // =========================================================================
     function formatPrice(val, currency) {
       if (val == null || Number.isNaN(val)) return '-';
-      if (currency === 'KRW') {
-        return Math.round(val).toLocaleString('ko-KR') + '원';
-      }
+      if (currency === 'KRW') return Math.round(val).toLocaleString('ko-KR') + '원';
       return '$' + Number(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
@@ -564,7 +568,6 @@
         const data = await resp.json();
         if (data && data.ok) return data.results || [];
       } catch (e) {
-        // Fallback filter over favorites when running locally without Vercel backend
         const q = query.trim().toLowerCase();
         if (!q) return DEFAULT_FAVORITES;
         return DEFAULT_FAVORITES.filter(item =>
@@ -584,7 +587,7 @@
       document.getElementById('stockNameTitle').textContent = stockObj.name;
       document.getElementById('stockCodeText').textContent = stockObj.displayCode;
       document.getElementById('stockMarketBadge').textContent = stockObj.market || 'KRX/US';
-      document.getElementById('lastUpdatedText').textContent = '실시간 일봉 데이터 수신 중...';
+      document.getElementById('lastUpdatedText').textContent = '2년치(2y) 일봉 데이터 수신 중...';
       document.getElementById('refreshIcon').classList.add('animate-spin');
 
       try {
@@ -592,15 +595,10 @@
         const resp = await fetch(url);
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         const data = await resp.json();
-        if (!data || !data.ok || !Array.isArray(data.candles)) {
-          throw new Error(data.error || 'Invalid chart payload');
-        }
+        if (!data || !data.ok || !Array.isArray(data.candles)) throw new Error(data.error || 'Invalid payload');
 
         document.getElementById('offlineNotice').classList.add('hidden');
-        document.getElementById('apiStatusBadge').innerHTML = `
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          실시간 API 수신됨
-        `;
+        document.getElementById('apiStatusBadge').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> 실시간 API 수신됨`;
         document.getElementById('apiStatusBadge').className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30';
 
         currentPayload = data;
@@ -615,12 +613,8 @@
         currentAnalysis = analyzeBigFour(data.candles);
         renderAnalysisView();
       } catch (err) {
-        // Graceful fallback if opened as static preview without Vercel serverless
         document.getElementById('offlineNotice').classList.remove('hidden');
-        document.getElementById('apiStatusBadge').innerHTML = `
-          <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-          로컬 미리보기 모드
-        `;
+        document.getElementById('apiStatusBadge').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> 로컬 미리보기 모드`;
         document.getElementById('apiStatusBadge').className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/30';
 
         const mockPayload = generatePreviewFallback(stockObj);
@@ -637,11 +631,12 @@
       let price = isKR ? 58000 : 135.0;
       const candles = [];
       const now = new Date();
-      for (let i = 220; i >= 0; i--) {
+      // 2년치(500거래일) 일봉 생성
+      for (let i = 720; i >= 0; i--) {
         const dt = new Date(now.getTime() - i * 86400 * 1000);
         if (dt.getDay() === 0 || dt.getDay() === 6) continue;
-        const drift = Math.sin(i / 14) * 0.008 + 0.0008;
-        const shock = (Math.cos(i * 1.7) * 0.015);
+        const drift = Math.sin(i / 28) * 0.007 + 0.0005;
+        const shock = (Math.cos(i * 1.7) * 0.014);
         const open = price;
         const close = Math.max(1, open * (1 + drift + shock));
         const high = Math.max(open, close) * 1.012;
@@ -660,25 +655,13 @@
       const last = candles[candles.length - 1];
       const prev = candles[candles.length - 2];
       return {
-        ok: true,
-        symbol: stock.symbol,
-        displayCode: stock.displayCode,
-        name: stock.name,
-        market: stock.market,
-        currency: isKR ? 'KRW' : 'USD',
-        price: last.close,
-        prevClose: prev.close,
-        change: last.close - prev.close,
-        changePct: ((last.close - prev.close) / prev.close) * 100,
-        updatedAt: new Date().toISOString(),
-        source: 'PREVIEW_FALLBACK',
-        candles
+        ok: true, symbol: stock.symbol, displayCode: stock.displayCode, name: stock.name,
+        market: stock.market, currency: isKR ? 'KRW' : 'USD', price: last.close, prevClose: prev.close,
+        change: last.close - prev.close, changePct: ((last.close - prev.close) / prev.close) * 100,
+        updatedAt: new Date().toISOString(), source: 'PREVIEW_FALLBACK_2Y', candles
       };
     }
 
-    // =========================================================================
-    // 4. UI RENDERING
-    // =========================================================================
     function renderWatchlistBar() {
       const bar = document.getElementById('watchlistBar');
       bar.innerHTML = favorites.map(item => {
@@ -686,9 +669,7 @@
         return `
           <button type="button" data-sym="${item.symbol}"
             class="watch-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold border transition-all ${
-              active
-                ? 'bg-amber-500/20 text-amber-300 border-amber-400/60'
-                : 'bg-slate-900/90 text-slate-300 border-slate-800 hover:border-slate-600'
+              active ? 'bg-amber-500/20 text-amber-300 border-amber-400/60' : 'bg-slate-900/90 text-slate-300 border-slate-800 hover:border-slate-600'
             }">
             ${item.name}
           </button>
@@ -718,42 +699,39 @@
       document.getElementById('dataSourceTag').textContent = p.source;
 
       document.getElementById('currentPriceText').textContent = formatPrice(p.price, p.currency);
-      const isUp = p.change > 0;
-      const isDown = p.change < 0;
+      const isUp = p.change > 0, isDown = p.change < 0;
       const sign = isUp ? '▲ +' : (isDown ? '▼ ' : '');
-      const changeFormatted = p.currency === 'KRW'
-        ? Math.round(p.change).toLocaleString('ko-KR')
-        : p.change.toFixed(2);
+      const changeFormatted = p.currency === 'KRW' ? Math.round(p.change).toLocaleString('ko-KR') : p.change.toFixed(2);
       const changeEl = document.getElementById('priceChangeText');
       changeEl.textContent = `${sign}${changeFormatted} (${p.changePct >= 0 ? '+' : ''}${p.changePct.toFixed(2)}%)`;
       changeEl.className = `font-mono-num text-sm font-bold ${isUp ? 'text-rose-400' : (isDown ? 'text-blue-400' : 'text-slate-400')}`;
 
       const timeStr = new Date(p.updatedAt).toLocaleString('ko-KR', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
-      document.getElementById('lastUpdatedText').textContent = `기준일: ${last.date} · 수신시각: ${timeStr} (${a.bars.length}거래일 분석)`;
+      document.getElementById('lastUpdatedText').textContent = `기준일: ${last.date} · 전일종가: ${formatPrice(p.prevClose, p.currency)} · ${a.bars.length}거래일(2Y) 분석`;
 
       document.getElementById('totalScoreText').textContent = a.totalScore;
-      let verdict = '관망 / 에너지 응축';
-      let verdictColor = 'text-slate-300';
+      let verdict = '관망 / 하락·조정 추세', verdictColor = 'text-slate-300';
       if (last.passCount === 4) { verdict = '🔥 4대장 완전체 풀돌파!'; verdictColor = 'text-amber-300'; }
       else if (a.totalScore >= 80) { verdict = '🚀 강력 매수 급소권'; verdictColor = 'text-emerald-400'; }
       else if (a.totalScore >= 60) { verdict = '⚡ 추세·수급 양호'; verdictColor = 'text-cyan-300'; }
+      else if (!last.c1) { verdict = '🛡️ TEWMA 하락추세 (0점 방어)'; verdictColor = 'text-rose-300'; }
       const verdictEl = document.getElementById('verdictLabel');
       verdictEl.textContent = verdict;
       verdictEl.className = `text-xs font-black mt-0.5 ${verdictColor}`;
 
-      // 4 Commanders Cards
       const badge = document.getElementById('bigFourSummaryBadge');
       badge.textContent = `${last.passCount} / 4 돌파`;
       badge.className = `text-xs font-black px-2.5 py-0.5 rounded-full ${
         last.passCount >= 3 ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'bg-slate-800 text-slate-300'
       }`;
 
+      const tewmaDiff = (last.TEWMA != null && a.prev.TEWMA != null) ? (last.TEWMA - a.prev.TEWMA) : null;
       const commanders = [
         {
-          title: '제1대장 · 숲 (TEMA 추세)',
+          title: '제1대장 · 숲 (TEWMA 50/87 하이브리드)',
           pass: last.c1,
-          metric: `T1: ${last.T1 ? last.T1.toFixed(1) : '-'} (전일 ${a.prev.T1 ? a.prev.T1.toFixed(1) : '-'})`,
-          desc: 'T1 = Tema(C, 20) 우상향 여부'
+          metric: `금일: ${last.TEWMA ? last.TEWMA.toFixed(1) : '-'} / 전일: ${a.prev.TEWMA ? a.prev.TEWMA.toFixed(1) : '-'} (${tewmaDiff != null ? (tewmaDiff >= 0 ? '+' : '') + tewmaDiff.toFixed(1) : '-'})`,
+          desc: `TEWMA(50, 87) > TEWMA(1) 판독 → ${last.c1 ? '25점 획득' : '하락추세 0점'}`
         },
         {
           title: '제2대장 · 기 (Smart Squeeze)',
@@ -780,7 +758,7 @@
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-black ${cmd.pass ? 'text-emerald-300' : 'text-slate-200'}">${cmd.title}</span>
             <span class="text-[10px] font-black px-2 py-0.5 rounded ${cmd.pass ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-400'}">
-              ${cmd.pass ? 'PASS 돌파' : 'WAIT 대기'}
+              ${cmd.pass ? 'PASS 돌파' : 'WAIT (0점)'}
             </span>
           </div>
           <div class="font-mono-num text-xs font-bold text-white mt-1.5">${cmd.metric}</div>
@@ -788,8 +766,7 @@
         </div>
       `).join('');
 
-      // 5 Corps Breakdown
-      const corpsHtml = Object.keys(CORPS_META).map(key => {
+      document.getElementById('corpsBreakdownList').innerHTML = Object.keys(CORPS_META).map(key => {
         const meta = CORPS_META[key];
         const pts = a.corpsScores[key] || 0;
         const pct = Math.round((pts / meta.maxPts) * 100);
@@ -805,19 +782,15 @@
           </div>
         `;
       }).join('');
-      document.getElementById('corpsBreakdownList').innerHTML = corpsHtml;
 
       drawQuantChart(a.bars);
     }
 
-    // =========================================================================
-    // 5. 3-PANE TOUCH-INTERACTIVE CANVAS CHART
-    // =========================================================================
     let chartBarsCache = [];
     let hoverIdx = -1;
 
     function drawQuantChart(allBars) {
-      const visibleCount = Math.min(allBars.length, window.innerWidth < 640 ? 75 : 120);
+      const visibleCount = Math.min(allBars.length, window.innerWidth < 640 ? 90 : 140);
       const bars = allBars.slice(-visibleCount);
       chartBarsCache = bars;
 
@@ -833,19 +806,15 @@
       ctx.scale(dpr, dpr);
       ctx.clearRect(0, 0, W, H);
 
-      const padL = 8, padR = 54, padT = 14, padB = 18;
+      const padL = 8, padR = 54, padT = 14;
       const plotW = W - padL - padR;
-
-      // Pane heights: Price (56%), Volume+BW (22%), NormOF (22%)
       const p1Top = padT, p1H = 225;
       const p2Top = p1Top + p1H + 10, p2H = 78;
       const p3Top = p2Top + p2H + 10, p3H = 78;
 
-      // Min/Max Price
       let minP = Infinity, maxP = -Infinity;
       bars.forEach(b => {
-        const vals = [b.low, b.high, b.BB_Up, b.BB_Down, b.T1, b.HMA, b.MA50].filter(v => v != null);
-        vals.forEach(v => {
+        [b.low, b.high, b.BB_Up, b.BB_Down, b.TEWMA, b.HMA, b.MA50].filter(v => v != null).forEach(v => {
           if (v < minP) minP = v;
           if (v > maxP) maxP = v;
         });
@@ -858,7 +827,6 @@
       const xStep = plotW / bars.length;
       const xCenter = i => padL + i * xStep + xStep / 2;
 
-      // Grid lines
       ctx.strokeStyle = 'rgba(51, 65, 85, 0.35)';
       ctx.lineWidth = 1;
       for (let g = 0; g <= 4; g++) {
@@ -874,7 +842,6 @@
         ctx.fillText(priceVal >= 1000 ? Math.round(priceVal).toLocaleString() : priceVal.toFixed(1), W - padR + 4, y + 3);
       }
 
-      // Bollinger Band Fill
       ctx.beginPath();
       let started = false;
       bars.forEach((b, i) => {
@@ -892,7 +859,6 @@
       ctx.fillStyle = 'rgba(148, 163, 184, 0.06)';
       ctx.fill();
 
-      // Helper for line series
       function drawLine(getter, color, width = 1.4, dash = []) {
         ctx.save();
         ctx.strokeStyle = color;
@@ -914,10 +880,9 @@
       drawLine(b => b.BB_Up, 'rgba(148,163,184,0.4)', 1, [3, 3]);
       drawLine(b => b.BB_Down, 'rgba(148,163,184,0.4)', 1, [3, 3]);
       drawLine(b => b.MA50, '#a855f7', 1.3);
-      drawLine(b => b.T1, '#facc15', 1.7);
+      drawLine(b => b.TEWMA, '#facc15', 1.9);
       drawLine(b => b.HMA, '#22d3ee', 1.5);
 
-      // Candlesticks + Big Four Markers
       const candleW = Math.max(2, Math.min(8, xStep * 0.65));
       bars.forEach((b, i) => {
         const x = xCenter(i);
@@ -934,8 +899,7 @@
 
         const yO = yPrice(b.open);
         const yC = yPrice(b.close);
-        const bodyH = Math.max(1.5, Math.abs(yC - yO));
-        ctx.fillRect(x - candleW / 2, Math.min(yO, yC), candleW, bodyH);
+        ctx.fillRect(x - candleW / 2, Math.min(yO, yC), candleW, Math.max(1.5, Math.abs(yC - yO)));
 
         if (b.passCount >= 3) {
           ctx.fillStyle = b.passCount === 4 ? '#facc15' : '#34d399';
@@ -944,7 +908,6 @@
         }
       });
 
-      // Pane 2: Volume + BW_Pct
       const maxV = Math.max(1, ...bars.map(b => b.volume));
       bars.forEach((b, i) => {
         const x = xCenter(i);
@@ -956,7 +919,6 @@
       ctx.font = 'bold 10px sans-serif';
       ctx.fillText('거래량 & Smart Squeeze (BW%)', padL + 2, p2Top + 10);
 
-      // Pane 3: NormOF Histogram
       const maxOF = Math.max(0.5, ...bars.map(b => Math.abs(b.NormOF || 0)));
       const zeroY = p3Top + p3H / 2;
       ctx.strokeStyle = 'rgba(148,163,184,0.35)';
@@ -976,7 +938,6 @@
       ctx.fillStyle = '#94a3b8';
       ctx.fillText('Smart Order Flow (NormOF)', padL + 2, p3Top + 10);
 
-      // Crosshair Overlay
       if (hoverIdx >= 0 && hoverIdx < bars.length) {
         const hb = bars[hoverIdx];
         const hx = xCenter(hoverIdx);
@@ -991,7 +952,7 @@
 
         document.getElementById('hudDate').textContent = `${hb.date} (${hb.passCount}/4대장)`;
         document.getElementById('hudOhlc').textContent = `시:${hb.open.toLocaleString()} 고:${hb.high.toLocaleString()} 저:${hb.low.toLocaleString()} 종:${hb.close.toLocaleString()}`;
-        document.getElementById('hudIndicators').textContent = `TEMA:${hb.T1 ? hb.T1.toFixed(1) : '-'} HMA:${hb.HMA ? hb.HMA.toFixed(1) : '-'} OF:${hb.NormOF != null ? hb.NormOF.toFixed(2) : '-'}`;
+        document.getElementById('hudIndicators').textContent = `TEWMA:${hb.TEWMA ? hb.TEWMA.toFixed(1) : '-'} HMA:${hb.HMA ? hb.HMA.toFixed(1) : '-'} OF:${hb.NormOF != null ? hb.NormOF.toFixed(2) : '-'}`;
       }
     }
 
@@ -1008,9 +969,6 @@
       }
     }
 
-    // =========================================================================
-    // 6. SCANNER & MODULES INTERACTION
-    // =========================================================================
     async function runLiveScanner() {
       const box = document.getElementById('scannerProgressBox');
       const progText = document.getElementById('scannerProgressText');
@@ -1025,10 +983,9 @@
         const st = universe[i];
         progText.textContent = `${i + 1} / ${universe.length} (${st.name})`;
         try {
-          const resp = await fetch(`/api/chart?symbol=${encodeURIComponent(st.symbol)}&name=${encodeURIComponent(st.name)}&range=1y`);
+          const resp = await fetch(`/api/chart?symbol=${encodeURIComponent(st.symbol)}&name=${encodeURIComponent(st.name)}&range=2y`);
           const data = resp.ok ? await resp.json() : generatePreviewFallback(st);
-          const analysis = analyzeBigFour(data.candles);
-          results.push({ stock: st, data, analysis });
+          results.push({ stock: st, data, analysis: analyzeBigFour(data.candles) });
         } catch (e) {
           const data = generatePreviewFallback(st);
           results.push({ stock: st, data, analysis: analyzeBigFour(data.candles) });
@@ -1057,7 +1014,7 @@
       container.innerHTML = filtered.map(({ stock, data, analysis }) => {
         const l = analysis.last;
         const badges = [
-          l.c1 ? '<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">1대장✓</span>' : '',
+          l.c1 ? '<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">1대장(25)✓</span>' : '<span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-500 text-[10px]">1대장(0)</span>',
           l.c2 ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">2대장✓</span>' : '',
           l.c3 ? '<span class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[10px] font-bold">3대장✓</span>' : '',
           l.c4 ? '<span class="px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300 text-[10px] font-bold">4대장✓</span>' : ''
@@ -1070,7 +1027,7 @@
                 <span class="font-black text-sm text-white">${stock.name}</span>
                 <span class="font-mono-num text-[11px] text-slate-400">${data.displayCode}</span>
               </div>
-              <div class="flex items-center gap-1 mt-1 flex-wrap">${badges || '<span class="text-[10px] text-slate-500">대기 중</span>'}</div>
+              <div class="flex items-center gap-1 mt-1 flex-wrap">${badges}</div>
             </div>
             <div class="text-right">
               <div class="font-mono-num text-sm font-black text-white">${formatPrice(data.price, data.currency)}</div>
@@ -1118,7 +1075,7 @@
         btn.addEventListener('click', () => {
           const i = Number(btn.dataset.idx);
           customModules[i].enabled = !customModules[i].enabled;
-          localStorage.setItem('kus_modules_v2', JSON.stringify(customModules));
+          localStorage.setItem('kus_modules_v21', JSON.stringify(customModules));
           renderModulesRegistry();
         });
       });
@@ -1139,9 +1096,6 @@
       }
     }
 
-    // =========================================================================
-    // 7. EVENT LISTENERS (MOBILE TOUCH-SAFE)
-    // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
       const searchInput = document.getElementById('globalSearchInput');
       const dropdown = document.getElementById('searchDropdown');
@@ -1179,7 +1133,6 @@
           </div>
         `).join('');
 
-        // Use pointerdown so mobile tap selects immediately before input blur closes dropdown
         resultsList.querySelectorAll('.search-item').forEach(el => {
           el.addEventListener('pointerdown', (e) => {
             e.preventDefault();
@@ -1221,7 +1174,6 @@
         }
       });
 
-      // Favorite Star Toggle
       document.getElementById('favToggleBtn').addEventListener('click', () => {
         const idx = favorites.findIndex(f => f.symbol === currentStock.symbol);
         if (idx >= 0) {
@@ -1233,12 +1185,10 @@
         renderWatchlistBar();
       });
 
-      // Manual Refresh
       document.getElementById('refreshQuoteBtn').addEventListener('click', () => {
         loadStock(currentStock, currentRange);
       });
 
-      // Range Buttons
       document.querySelectorAll('.range-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.range-btn').forEach(b => {
@@ -1249,12 +1199,10 @@
         });
       });
 
-      // Tabs
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
-      // Scanner Filter Chips
       document.querySelectorAll('.scan-chip').forEach(chip => {
         chip.addEventListener('click', () => {
           const f = chip.dataset.filter;
@@ -1270,7 +1218,6 @@
 
       document.getElementById('runScannerBtn').addEventListener('click', runLiveScanner);
 
-      // Custom Module Adder
       document.getElementById('addCustomModuleBtn').addEventListener('click', () => {
         const corps = document.getElementById('newSlotCorps').value;
         const name = document.getElementById('newSlotName').value.trim();
@@ -1287,13 +1234,12 @@
           enabled: true,
           core: false
         });
-        localStorage.setItem('kus_modules_v2', JSON.stringify(customModules));
+        localStorage.setItem('kus_modules_v21', JSON.stringify(customModules));
         document.getElementById('newSlotName').value = '';
         document.getElementById('newSlotFormula').value = '';
         renderModulesRegistry();
       });
 
-      // Chart Touch & Mouse Events
       const canvas = document.getElementById('quantCanvas');
       canvas.addEventListener('touchstart', e => {
         if (e.touches.length > 0) handleCanvasPointer(e.touches[0].clientX);
@@ -1306,7 +1252,6 @@
         if (currentAnalysis) drawQuantChart(currentAnalysis.bars);
       });
 
-      // Boot
       renderWatchlistBar();
       renderModulesRegistry();
       loadStock(currentStock, currentRange);
