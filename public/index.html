@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="/manifest.json" />
-  <title>K-US QUANT LAB // 한·미 토탈 증권종목분석 v4.0</title>
+  <title>K-US QUANT LAB // 한·미 토탈 증권종목분석 v4.5</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600;700&display=swap');
@@ -60,9 +60,9 @@
           <div>
             <div class="flex items-center gap-1.5">
               <span class="font-black text-sm tracking-tight text-white">K-US QUANT LAB</span>
-              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30">듀얼엔진 v4.0</span>
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30">듀얼엔진 v4.5</span>
             </div>
-            <p class="text-[11px] text-slate-400 leading-none mt-0.5">1호 천하무적 4대장 · 2호 황금맥점 스나이퍼 · 한글 전종목/ETF</p>
+            <p class="text-[11px] text-slate-400 leading-none mt-0.5">1호 천하무적 4대장 · 2호 정밀눌림목 · 한·미 전종목 자동필터</p>
           </div>
         </div>
 
@@ -112,7 +112,7 @@
         📊 종목 정밀판독
       </button>
       <button data-tab="scanner" class="tab-btn py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-colors">
-        🔍 시총·테마 스캐너
+        🔍 한·미 전종목 스캐너
       </button>
       <button data-tab="modules" class="tab-btn py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-colors">
         🧩 5대군단 · #18~50
@@ -126,7 +126,7 @@
     <!-- Offline/Local Preview Warning Banner -->
     <div id="offlineNotice" class="hidden rounded-xl bg-amber-500/10 border border-amber-500/40 p-3 text-xs text-amber-200">
       <div class="font-bold text-amber-300 mb-0.5">⚠️ 현재 로컬 미리보기 모드입니다 (백엔드 API 미연결)</div>
-      <p class="text-amber-200/85 leading-relaxed">Vercel에 배포하면 <code class="bg-slate-900 px-1 rounded">/api/search</code>와 <code class="bg-slate-900 px-1 rounded">/api/chart</code>가 2년치(2y) 실제 일봉과 전일 대비 정확한 등락률을 즉시 반영합니다.</p>
+      <p class="text-amber-200/85 leading-relaxed">Vercel에 배포하면 <code class="bg-slate-900 px-1 rounded">/api/search</code>, <code class="bg-slate-900 px-1 rounded">/api/chart</code>, <code class="bg-slate-900 px-1 rounded">/api/scan_universe</code>가 실제 전종목 시세와 2년치(2y) 일봉을 즉시 반영합니다.</p>
     </div>
 
     <!-- TAB 1: SINGLE STOCK DEEP ANALYSIS -->
@@ -193,10 +193,10 @@
         <button id="btnSwitchEngine2" type="button"
           class="rounded-xl p-2.5 text-left border transition-all bg-slate-900/80 border-slate-800 hover:border-slate-600">
           <div class="flex items-center justify-between gap-1">
-            <span class="text-xs sm:text-sm font-black text-orange-300">🎯 2호 · 황금맥점 스나이퍼</span>
+            <span class="text-xs sm:text-sm font-black text-orange-300">🎯 2호 · 정밀눌림목</span>
             <span id="sw2ScoreBadge" class="font-mono-num text-[11px] font-black px-2 py-0.5 rounded bg-slate-800 text-orange-300">0점</span>
           </div>
-          <div id="sw2SubText" class="text-[11px] text-slate-400 mt-1 truncate">5대 복합수식 + 5대 패턴 + 4단계 파동위치</div>
+          <div id="sw2SubText" class="text-[11px] text-slate-400 mt-1 truncate">3일내 ZLMA20 · 강화파워캔들 · 5대패턴 SVG</div>
         </button>
       </div>
 
@@ -205,7 +205,6 @@
            ======================================================================= -->
       <div id="engine1-panel" style="display:block;" class="space-y-3.5">
 
-        <!-- 1호 실전 매매 전략 코칭 & 진입 기준 브리핑 카드 -->
         <div id="actionCoachingCard" class="glass-card rounded-2xl p-4 border-l-4 border-l-amber-400 space-y-3">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div class="flex items-center gap-2">
@@ -236,7 +235,6 @@
           </div>
         </div>
 
-        <!-- 1호 [천하무적 4대장] 4-Commander Live Status -->
         <div class="glass-card gold-border rounded-2xl p-4">
           <div class="flex items-center justify-between mb-1">
             <div class="flex items-center gap-1.5">
@@ -251,16 +249,16 @@
       </div>
 
       <!-- =======================================================================
-           MIDDLE DIAGNOSTIC PANEL B: [2호] 황금맥점 스나이퍼 (신규 독립 엔진)
+           MIDDLE DIAGNOSTIC PANEL B: [2호] 정밀눌림목 (5대 패턴 SVG + 이중 해설 합체)
            ======================================================================= -->
       <div id="engine2-panel" style="display:none;" class="space-y-3.5">
 
-        <!-- 2호 실시간 타점포착 배너 + 4단계 현재 파동 위치 레이더 -->
+        <!-- 1. 실시간 타점포착 배너 + 4단계 현재 파동 위치 레이더 -->
         <div class="glass-card sniper-border rounded-2xl p-4 space-y-3">
           <div class="flex flex-wrap justify-between items-center gap-2">
             <div class="flex items-center gap-2">
               <span class="bg-gradient-to-r from-amber-500 to-orange-600 text-white text-[11px] font-black px-2 py-0.5 rounded">ENGINE 02</span>
-              <h2 class="text-sm sm:text-base font-black text-white">황금맥점 스나이퍼 · 위치 &amp; 5대 패턴 정밀판독</h2>
+              <h2 class="text-sm sm:text-base font-black text-white">정밀눌림목 · 위치 &amp; 5대 패턴 정밀판독</h2>
             </div>
             <div class="flex items-center gap-1.5 flex-wrap">
               <span id="ps-pattern-tag" class="bg-sky-500/10 text-sky-300 border border-sky-500/35 px-2.5 py-1 rounded-full text-xs font-bold">패턴 분석중</span>
@@ -286,7 +284,7 @@
           <!-- 한글 실전 코칭 브리핑 -->
           <div class="bg-slate-950/85 border-l-4 border-l-orange-500 border border-slate-800 rounded-xl p-3.5">
             <div id="ps-coach-text" class="text-xs sm:text-[13.5px] text-slate-100 leading-relaxed font-medium">
-              종목을 선택하면 크로스업 타점 여부와 5대 차트 패턴 위치를 진단합니다.
+              종목을 선택하면 눌림목 지지 여부와 5대 차트 패턴 위치를 진단합니다.
             </div>
           </div>
 
@@ -315,17 +313,26 @@
           </div>
         </div>
 
-        <!-- 2호 5대 복합수식 ALL-PASS & 차트패턴 진단 보드 -->
+        <!-- 2. 5대 필수 차트 패턴 실시간 판독 보드 (SVG 미니 도식 그림 + 초보자 해설) -->
+        <div class="glass-card rounded-2xl p-4">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+            <span class="text-sm font-black text-sky-300">📐 5대 필수 차트 패턴 실시간 판독 (삼각수렴 · 쐐기 · 플래그 · 쌍봉 · 헤드앤숄더)</span>
+            <span id="ps-pat-active-cnt" class="text-xs font-bold text-slate-400">5대 패턴 스캔 완료</span>
+          </div>
+          <div id="ps-5patterns-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5"></div>
+        </div>
+
+        <!-- 3. 5대 복합수식 ALL-PASS & 초보자 상세 판독 보드 -->
         <div class="glass-card rounded-2xl p-4">
           <div class="flex justify-between items-center mb-2.5">
-            <span class="text-sm font-black text-white">🎯 5대 복합수식 ALL-PASS &amp; 차트패턴 진단 보드</span>
+            <span class="text-sm font-black text-white">🎯 5대 복합수식 ALL-PASS &amp; 상세 판독 해설</span>
             <span id="ps-score-summary" class="font-mono-num text-xs font-black text-orange-400">위치 성숙도 0 / 100점</span>
           </div>
-          <div id="ps-formula-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+          <div id="ps-formula-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
         </div>
       </div>
 
-      <!-- 3. Fixed Bottom 3-Pane Touch Interactive Quant Chart (Auto-adapts overlays to Engine 1 or 2) -->
+      <!-- 3. Fixed Bottom 3-Pane Touch Interactive Quant Chart -->
       <div class="glass-card rounded-2xl p-3.5">
         <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
           <div>
@@ -368,38 +375,48 @@
     </section>
 
     <!-- =========================================================================
-         TAB 2: SUPERCHARGED MARKET CAP TOP 10 & THEME LEADER SCANNER
+         TAB 2: [OPTION 2] KOREA / US SEPARATE SCANNER (PRESETS + AUTO FULL-MARKET)
          ========================================================================= -->
     <section id="tab-scanner" class="hidden space-y-3">
       <div class="glass-card rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div>
-            <h2 class="text-sm sm:text-base font-black text-white">🔍 시총 TOP 10 &amp; 테마별 주도주 실시간 스캐너</h2>
-            <p class="text-xs text-slate-400 mt-0.5">원하는 종목 바구니와 엔진(1호·2호·동시교차)을 선택해 2년치 일봉을 실시간 일괄 판독합니다.</p>
+            <h2 class="text-sm sm:text-base font-black text-white">🔍 한·미 분리형 전종목 &amp; 시총·테마 실시간 스캐너</h2>
+            <p class="text-xs text-slate-400 mt-0.5">국내장과 미국장을 분리하여 기존 세트와 전종목 자동필터 종목을 실시간 정밀 판독합니다.</p>
           </div>
           <button id="runScannerBtn" type="button" class="shrink-0 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xs shadow-lg shadow-amber-500/20">
             ⚡ 실시간 스캔 실행
           </button>
         </div>
 
-        <!-- Scanner Engine Selector -->
+        <!-- Step 1: Market Split Switcher (🇰🇷 국내 스캐너 vs 🇺🇸 미국 스캐너) -->
+        <div class="grid grid-cols-2 gap-2 bg-slate-950 p-1.5 rounded-xl border border-slate-800">
+          <button id="btnMarketKR" type="button" class="py-2.5 px-3 rounded-lg text-xs sm:text-sm font-black bg-blue-500/20 text-blue-300 border border-blue-400/60 transition-all">
+            🇰🇷 국내 스캐너 (KOSPI · KOSDAQ)
+          </button>
+          <button id="btnMarketUS" type="button" class="py-2.5 px-3 rounded-lg text-xs sm:text-sm font-black text-slate-400 hover:text-slate-200 border border-transparent transition-all">
+            🇺🇸 미국 스캐너 (NYSE · NASDAQ)
+          </button>
+        </div>
+
+        <!-- Step 2: Engine Mode Selector -->
         <div class="grid grid-cols-3 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
           <button data-scan-engine="e1" class="scan-eng-btn py-2 px-2 rounded-lg text-xs font-black bg-amber-500/20 text-amber-300 border border-amber-500/40">
             ⚔️ 1호 천하무적 4대장
           </button>
           <button data-scan-engine="e2" class="scan-eng-btn py-2 px-2 rounded-lg text-xs font-black text-slate-400 hover:text-slate-200">
-            🎯 2호 황금맥점 스나이퍼
+            🎯 2호 정밀눌림목
           </button>
           <button data-scan-engine="both" class="scan-eng-btn py-2 px-2 rounded-lg text-xs font-black text-slate-400 hover:text-slate-200">
             🔥 1·2호 동시 교차검증
           </button>
         </div>
 
-        <!-- 9 Universe Preset Pills -->
+        <!-- Step 3: Market-Specific Presets (All existing presets preserved + Auto Full-Market added first!) -->
         <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <span class="text-[11px] font-bold text-slate-400">📂 스캔 종목 그룹 선택 (총 9개 바구니)</span>
-            <div class="flex items-center gap-1.5">
+          <div class="flex items-center justify-between mb-1.5 flex-wrap gap-1">
+            <span id="presetGroupTitle" class="text-[11px] font-bold text-slate-400">📂 국내 스캔 대상 선택 (전종목 자동필터 + 기존 8개 세트)</span>
+            <div id="basketEditBtns" class="flex items-center gap-1.5">
               <button id="addCurrentToBasketBtn" type="button" class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700">
                 + 현재종목 바구니 추가
               </button>
@@ -411,31 +428,41 @@
           <div class="flex flex-wrap gap-1.5" id="universePresetBar"></div>
         </div>
 
-        <!-- Editable Current Basket Preview Chips -->
-        <div class="rounded-xl bg-slate-950/80 border border-slate-800/80 p-2.5">
+        <!-- Basket Preview OR Auto-Universe Info Box -->
+        <div id="basketPreviewBox" class="rounded-xl bg-slate-950/80 border border-slate-800/80 p-2.5">
           <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1.5">
-            <span id="activeBasketLabel" class="font-bold text-slate-200">현재 선택된 바구니 (0종목)</span>
-            <span>× 클릭 시 바구니에서 제외</span>
+            <span id="activeBasketLabel" class="font-bold text-slate-200">현재 선택된 바구니</span>
+            <span id="basketHintText">× 클릭 시 바구니에서 제외</span>
           </div>
           <div id="activeBasketChips" class="flex flex-wrap gap-1.5"></div>
         </div>
 
-        <!-- Defense Filter & Condition Chips -->
+        <!-- Step 4: Confirmed Defense Filter & Condition Chips -->
         <div class="pt-2 border-t border-slate-800/80 space-y-2">
-          <label class="flex items-center gap-2 cursor-pointer select-none text-xs font-bold text-emerald-300">
-            <input id="chkDefenseFilter" type="checkbox" checked class="w-4 h-4 accent-emerald-500 rounded" />
-            <span>한·미 기본 방어필터 적용 (한국 1,000원↑ / 미국 $10↑ · 20만주↑ · 시가갭 10%↓ · 윗꼬리 50%↓)</span>
+          <label class="flex items-start gap-2 cursor-pointer select-none text-xs font-bold text-emerald-300">
+            <input id="chkDefenseFilter" type="checkbox" checked class="w-4 h-4 mt-0.5 accent-emerald-500 rounded shrink-0" />
+            <span id="defenseFilterRuleLabel">국내 방어필터: 1,000원↑ · 20만주↑ · 거래대금 20억↑ · 시가갭 10%↓ · 윗꼬리 50%↓ · 관리/환기/투자경고/투자위험/스팩/우선주 제외 (투자주의 허용)</span>
           </label>
 
-          <div class="flex flex-wrap gap-1.5" id="scannerFilterChips">
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-xs font-semibold text-slate-300 bg-slate-900 px-2.5 py-1.5 rounded-lg border border-slate-700">
+              <input id="chkIncludeETF" type="checkbox" class="w-3.5 h-3.5 accent-amber-500 rounded" />
+              <span>전종목 스캔 시 ETF 포함</span>
+            </label>
             <button data-filter="score70" class="scan-chip px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">70점 이상 진입가능만</button>
-            <button data-filter="triggerOnly" class="scan-chip px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700">★ 당일 돌파/맥점 포착만</button>
+            <button data-filter="triggerOnly" class="scan-chip px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700">★ 당일 돌파/맥점 포착만 (MID9 CrossUp / 3대장↑)</button>
           </div>
         </div>
       </div>
 
       <div id="scannerProgressBox" class="hidden glass-card rounded-xl p-3 text-xs text-amber-300 font-semibold">
-        2년치 일봉 데이터 병렬 수집 및 듀얼 엔진 정밀 스캔 중... (<span id="scannerProgressText">0/0</span>)
+        <div id="scannerStageTitle">1단계 시세 필터링 및 2단계 2년치 일봉 정밀 스캔 중...</div>
+        <div class="text-slate-300 mt-0.5"><span id="scannerProgressText">준비 중...</span></div>
+      </div>
+
+      <div id="scannerSummaryBanner" class="hidden rounded-xl bg-slate-900/90 border border-slate-800 px-3.5 py-2.5 text-xs text-slate-300 flex items-center justify-between flex-wrap gap-2">
+        <span id="scannerSummaryText">-</span>
+        <span class="text-[11px] text-amber-400 font-bold">종목 클릭 시 상세 차트 즉시 이동</span>
       </div>
 
       <div id="scannerResultsContainer" class="space-y-2"></div>
@@ -446,7 +473,7 @@
       <div class="glass-card rounded-2xl p-4">
         <h2 class="text-sm sm:text-base font-black text-white">🧩 5대 군단 확장 슬롯 (필살기 #18 ~ #50)</h2>
         <p class="text-xs text-slate-400 mt-1 leading-relaxed">
-          확정된 [1호 천하무적 4대장] 및 [2호 황금맥점 스나이퍼] 외에 추가로 관리할 조건 슬롯을 등록할 수 있습니다.
+          확정된 [1호 천하무적 4대장] 및 [2호 정밀눌림목] 외에 추가로 관리할 조건 슬롯을 등록할 수 있습니다.
         </p>
 
         <div class="mt-3 pt-3 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-4 gap-2">
@@ -472,25 +499,23 @@
 
   <script>
     // =========================================================================
-    // 1. DEFAULT UNIVERSES (Favorites, KOSPI Top 10, KOSDAQ Top 10, 6 Themes)
+    // 1. DEFAULT UNIVERSES (All 9 Existing Presets 100% Preserved + Market Split)
     // =========================================================================
     const DEFAULT_UNIVERSES = {
-      favorites: {
-        label: '★ 내 관심종목',
+      favorites_kr: {
+        marketGroup: 'KR',
+        label: '★ 내 관심종목 (국내)',
         items: [
           { symbol: '005930.KS', displayCode: '005930', name: '삼성전자', market: 'KOSPI', currency: 'KRW' },
           { symbol: '005680.KS', displayCode: '005680', name: '삼영전자', market: 'KOSPI', currency: 'KRW' },
           { symbol: '000660.KS', displayCode: '000660', name: 'SK하이닉스', market: 'KOSPI', currency: 'KRW' },
           { symbol: '012450.KS', displayCode: '012450', name: '한화에어로스페이스', market: 'KOSPI', currency: 'KRW' },
           { symbol: '001440.KS', displayCode: '001440', name: '대한전선', market: 'KOSPI', currency: 'KRW' },
-          { symbol: '196170.KQ', displayCode: '196170', name: '알테오젠', market: 'KOSDAQ', currency: 'KRW' },
-          { symbol: 'NVDA', displayCode: 'NVDA', name: '엔비디아', market: 'NASDAQ', currency: 'USD' },
-          { symbol: 'PLTR', displayCode: 'PLTR', name: '팔란티어', market: 'NASDAQ', currency: 'USD' },
-          { symbol: 'SOXL', displayCode: 'SOXL', name: 'SOXL', market: 'NYSE ARCA', currency: 'USD' },
-          { symbol: 'KORU', displayCode: 'KORU', name: 'KORU', market: 'NYSE ARCA', currency: 'USD' }
+          { symbol: '196170.KQ', displayCode: '196170', name: '알테오젠', market: 'KOSDAQ', currency: 'KRW' }
         ]
       },
       kospi10: {
+        marketGroup: 'KR',
         label: '🇰🇷 코스피 시총 TOP 10',
         items: [
           { symbol: '005930.KS', displayCode: '005930', name: '삼성전자', market: 'KOSPI', currency: 'KRW' },
@@ -506,6 +531,7 @@
         ]
       },
       kosdaq10: {
+        marketGroup: 'KR',
         label: '🚀 코스닥 시총 TOP 10',
         items: [
           { symbol: '196170.KQ', displayCode: '196170', name: '알테오젠', market: 'KOSDAQ', currency: 'KRW' },
@@ -521,6 +547,7 @@
         ]
       },
       theme_semi: {
+        marketGroup: 'KR',
         label: '💎 반도체 · AI · 소부장',
         items: [
           { symbol: '005930.KS', displayCode: '005930', name: '삼성전자', market: 'KOSPI', currency: 'KRW' },
@@ -534,6 +561,7 @@
         ]
       },
       theme_defense: {
+        marketGroup: 'KR',
         label: '🛡️ 방산 · 조선 · 우주항공',
         items: [
           { symbol: '012450.KS', displayCode: '012450', name: '한화에어로스페이스', market: 'KOSPI', currency: 'KRW' },
@@ -547,6 +575,7 @@
         ]
       },
       theme_power: {
+        marketGroup: 'KR',
         label: '⚡ 전력설비 · 전선 · 원전',
         items: [
           { symbol: '267260.KS', displayCode: '267260', name: 'HD현대일렉트릭', market: 'KOSPI', currency: 'KRW' },
@@ -560,6 +589,7 @@
         ]
       },
       theme_robot: {
+        marketGroup: 'KR',
         label: '🔋 2차전지 · 로봇 · 스마트팩토리',
         items: [
           { symbol: '373220.KS', displayCode: '373220', name: 'LG에너지솔루션', market: 'KOSPI', currency: 'KRW' },
@@ -573,6 +603,7 @@
         ]
       },
       theme_bio: {
+        marketGroup: 'KR',
         label: '🧬 바이오 · 신약 · 의료AI',
         items: [
           { symbol: '196170.KQ', displayCode: '196170', name: '알테오젠', market: 'KOSDAQ', currency: 'KRW' },
@@ -585,7 +616,19 @@
           { symbol: '028300.KQ', displayCode: '028300', name: 'HLB', market: 'KOSDAQ', currency: 'KRW' }
         ]
       },
+      favorites_us: {
+        marketGroup: 'US',
+        label: '★ 내 관심종목 (미국)',
+        items: [
+          { symbol: 'NVDA', displayCode: 'NVDA', name: '엔비디아', market: 'NASDAQ', currency: 'USD' },
+          { symbol: 'PLTR', displayCode: 'PLTR', name: '팔란티어', market: 'NASDAQ', currency: 'USD' },
+          { symbol: 'TSLA', displayCode: 'TSLA', name: '테슬라', market: 'NASDAQ', currency: 'USD' },
+          { symbol: 'SOXL', displayCode: 'SOXL', name: 'SOXL', market: 'NYSE ARCA', currency: 'USD' },
+          { symbol: 'KORU', displayCode: 'KORU', name: 'KORU', market: 'NYSE ARCA', currency: 'USD' }
+        ]
+      },
       theme_us: {
+        marketGroup: 'US',
         label: '🇺🇸 미국 빅테크 · 레버리지',
         items: [
           { symbol: 'NVDA', displayCode: 'NVDA', name: '엔비디아', market: 'NASDAQ', currency: 'USD' },
@@ -600,25 +643,20 @@
       }
     };
 
-    const LOCAL_SEARCH_FALLBACK = [
-      ...DEFAULT_UNIVERSES.favorites.items,
-      ...DEFAULT_UNIVERSES.kospi10.items,
-      ...DEFAULT_UNIVERSES.kosdaq10.items,
-      ...DEFAULT_UNIVERSES.theme_semi.items,
-      ...DEFAULT_UNIVERSES.theme_defense.items,
-      ...DEFAULT_UNIVERSES.theme_power.items,
-      ...DEFAULT_UNIVERSES.theme_robot.items,
-      ...DEFAULT_UNIVERSES.theme_bio.items,
-      ...DEFAULT_UNIVERSES.theme_us.items,
-      { symbol: '133690.KS', displayCode: '133690', name: 'TIGER 미국나스닥100', market: 'KRX ETF', currency: 'KRW' },
-      { symbol: '379810.KS', displayCode: '379810', name: 'KODEX 미국나스닥100TR', market: 'KRX ETF', currency: 'KRW' },
-      { symbol: '360750.KS', displayCode: '360750', name: 'TIGER 미국S&P500', market: 'KRX ETF', currency: 'KRW' },
-      { symbol: '441640.KS', displayCode: '441640', name: 'KODEX 미국배당커버드콜액티브', market: 'KRX ETF', currency: 'KRW' }
-    ].filter((v, i, arr) => arr.findIndex(x => x.symbol === v.symbol) === i);
+    const LOCAL_SEARCH_FALLBACK = Object.values(DEFAULT_UNIVERSES)
+      .flatMap(u => u.items)
+      .concat([
+        { symbol: '133690.KS', displayCode: '133690', name: 'TIGER 미국나스닥100', market: 'KRX ETF', currency: 'KRW' },
+        { symbol: '379810.KS', displayCode: '379810', name: 'KODEX 미국나스닥100TR', market: 'KRX ETF', currency: 'KRW' },
+        { symbol: '360750.KS', displayCode: '360750', name: 'TIGER 미국S&P500', market: 'KRX ETF', currency: 'KRW' },
+        { symbol: '441640.KS', displayCode: '441640', name: 'KODEX 미국배당커버드콜액티브', market: 'KRX ETF', currency: 'KRW' }
+      ])
+      .filter((v, i, arr) => arr.findIndex(x => x.symbol === v.symbol) === i);
 
-    let universes = JSON.parse(localStorage.getItem('kus_universes_v4') || 'null') || JSON.parse(JSON.stringify(DEFAULT_UNIVERSES));
-    let activeUniverseKey = 'favorites';
-    let currentStock = universes.favorites.items[0];
+    let universes = JSON.parse(localStorage.getItem('kus_universes_v45') || 'null') || JSON.parse(JSON.stringify(DEFAULT_UNIVERSES));
+    let scannerMarket = 'KR'; // 'KR' | 'US'
+    let activeUniverseKey = 'auto_kr'; // 'auto_kr' | 'auto_us' | keys of universes
+    let currentStock = universes.favorites_kr.items[0];
     let currentRange = '2y';
     let activeEngineMode = 'ENGINE_1'; // 'ENGINE_1' | 'SNIPER_2'
     let scanEngineMode = 'e1'; // 'e1' | 'e2' | 'both'
@@ -634,10 +672,10 @@
       { id: 'bf_2', code: '1호·2대장', corps: 'volatility', name: '기 - Smart Squeeze 변동성 스나이퍼', formula: 'BW_Pct > BW_Down & BW_Pct > BW_Pct(1) & C > MA(C,50) & C > O & V > MA(V,20)', weight: 20, enabled: true, core: true },
       { id: 'bf_3', code: '1호·3대장', corps: 'entry', name: '타점 - Hull 퍼펙트 콤보', formula: 'CROSSUP(C, HMA) & ((nRes<0 & nRes>nRes(1)) OR nRes>0) & OBV > OBV(1)', weight: 25, enabled: true, core: true },
       { id: 'bf_4', code: '1호·4대장', corps: 'flow', name: '검증 - Smart Order Flow 갭상승 보완형', formula: 'NormOF > 0 & NormOF > NormOF(1)', weight: 20, enabled: true, core: true },
-      { id: 'sn_2', code: '2호·엔진', corps: 'entry', name: '황금맥점 스나이퍼 (5대 복합수식 + 5대 패턴)', formula: '26일nRes + EMA50/100·WMA60/SMA60 + MID9돌파 + ZLMA20지지 + TRIX12 + 5대패턴', weight: 100, enabled: true, core: true },
+      { id: 'sn_2', code: '2호·엔진', corps: 'entry', name: '정밀눌림목 (3일내 ZLMA20 + 강화파워캔들 + 5대패턴)', formula: '26일nRes + EMA50/100·WMA60/SMA60 + MID9돌파 + CountIf(ZLMA20터치,3)>=1 + 강화POWER_CANDLE', weight: 100, enabled: true, core: true },
       { id: 'sp_18', code: '필살기 #18', corps: 'peak', name: '고점판독 - 이격도·과열 방어 필터', formula: 'C / MA(C,20) * 100 < 118 (단기 과열 이격 방어)', weight: 10, enabled: true, core: false }
     ];
-    let customModules = JSON.parse(localStorage.getItem('kus_modules_v4') || 'null') || DEFAULT_MODULES;
+    let customModules = JSON.parse(localStorage.getItem('kus_modules_v45') || 'null') || DEFAULT_MODULES;
 
     const CORPS_META = {
       trend: { title: '1군단 · 추세 (Trend — 큰 숲 판독)', role: '50일·87일 가중삼중지수이평 합성선(TEWMA)이 우상향 중인지 검증합니다.', color: 'text-amber-400', bar: 'bg-amber-400', maxPts: 25 },
@@ -648,8 +686,39 @@
     };
 
     // =========================================================================
-    // 2. MATH & INDICATOR HELPERS (100% Parity with Python/Kiwoom HTS)
+    // 2. CURRENCY & MATH HELPERS
     // =========================================================================
+    function isKoreanAsset(symbol, market, currency) {
+      const sym = String(symbol || '');
+      const mkt = String(market || '').toUpperCase();
+      const cur = String(currency || '').toUpperCase();
+      return (
+        cur === 'KRW' || cur === '₩' ||
+        ['KR', 'KSE', 'KOSPI', 'KOSDAQ', 'KONEX', 'KRX', 'KRX ETF'].includes(mkt) ||
+        /^\d{6}$/.test(sym) || /\.(KS|KQ)$/i.test(sym)
+      );
+    }
+
+    function formatQuantPrice(val, symbol, market, currency) {
+      if (val == null || Number.isNaN(Number(val))) return '-';
+      const isKrw = isKoreanAsset(symbol, market, currency);
+      return isKrw
+        ? `${Math.round(Number(val)).toLocaleString('ko-KR')}원`
+        : `$${Number(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function formatPrice(val, currency) {
+      if (val == null || Number.isNaN(val)) return '-';
+      if (currency === 'KRW') return Math.round(val).toLocaleString('ko-KR') + '원';
+      return '$' + Number(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function formatPctDiff(price, refVal) {
+      if (!price || !refVal) return '-';
+      const pct = ((price - refVal) / refVal) * 100;
+      return `${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%`;
+    }
+
     function calcSMA(arr, len) {
       const out = new Array(arr.length).fill(null);
       let sum = 0;
@@ -728,13 +797,13 @@
     }
 
     // =========================================================================
-    // 3. UNIFIED MARKET DEFENSE FILTER (KRX 1,000원↑ & 20만주↑ / US $10↑ & 20만주↑)
+    // 3. UNIFIED DEFENSE FILTER (Confirmed KR & US Rules)
     // =========================================================================
     function evaluateDefenseFilter(candles, meta = {}) {
       const n = candles.length;
       const last = candles[n - 1];
       const prev = candles[n - 2] || last;
-      const isKR = meta.currency === 'KRW' || (meta.symbol && (meta.symbol.endsWith('.KS') || meta.symbol.endsWith('.KQ')));
+      const isKR = isKoreanAsset(meta.symbol, meta.market, meta.currency);
       const sym = String(meta.symbol || '').toUpperCase();
       const disp = String(meta.displayCode || '').toUpperCase();
       const name = String(meta.name || '');
@@ -745,13 +814,16 @@
       if (rng > 0) {
         wickPct = ((last.high - Math.max(last.open, last.close)) / rng) * 100.0;
       } else {
-        wickPct = last.close >= prev.close ? 0.0 : 100.0; // 점상한가·보합=0% 통과, 점하한가=100% 차단
+        wickPct = last.close >= prev.close ? 0.0 : 100.0;
       }
 
       const excludes = [];
       if (isKR) {
         if (last.close < 1000) excludes.push('1,000원 미만 동전주');
-        if (name.includes('스팩') || /제\d+호/.test(name)) excludes.push('SPAC 종목 제외');
+        const tradingVal = last.close * last.volume;
+        if (tradingVal < 2000000000) excludes.push('거래대금 20억 미만');
+        if (name.includes('스팩') || /제\d+호/.test(name)) excludes.push('SPAC 제외');
+        if (/(관리종목|환기종목|투자경고|투자위험|정리매매|거래정지)/.test(name)) excludes.push('경보/관리종목 제외');
         const isETF = String(meta.market || '').includes('ETF') || /^(TIGER|KODEX|ACE|SOL|PLUS|RISE|KIWOOM|HANARO|TIMEFOLIO|KOSEF|KBSTAR)/.test(name);
         if (!isETF) {
           if (/(우|우B|우C|\(전환\))$/.test(name) || (/^\d{6}$/.test(disp) && !disp.endsWith('0') && !disp.startsWith('5') && !disp.startsWith('7'))) {
@@ -760,7 +832,8 @@
         }
       } else {
         if (last.close <= 10.0) excludes.push('$10 이하 저가주');
-        // Accurate US warrant/unit/right/preferred filter (preserves PLTR, MU, SNOW, UBER)
+        const dollarVal = last.close * last.volume;
+        if (dollarVal < 5000000) excludes.push('거래대금 $500만 미만');
         const baseTicker = disp || sym;
         if (/^[A-Z]{4}[WUR]$/.test(baseTicker) || /(-WT|\.WS|-UN|-RT|-P|\.PR)$/.test(baseTicker)) {
           excludes.push('워런트/유닛/우선주 제외');
@@ -935,121 +1008,226 @@
     }
 
     // =========================================================================
-    // 5. ENGINE 02: [황금맥점 스나이퍼] (1:1 Port of analyze_prime_sniper_v3)
+    // 5. ENGINE 02: [정밀눌림목] (5 Patterns SVG + Chart Lines + 3d ZLMA + Dual Guide)
     // =========================================================================
-    function analyze5PatternsPosition(H, L, C, V) {
-      const n = C.length;
-      const breakout_list = [], forming_list = [], warning_list = [];
-      let pattern_height = 0.0;
-      let position_note = '패턴 형성 탐색 구간';
+    function analyze5PatternsPosition(H, L, C, V, meta) {
+      const nLen = C.length;
+      const idxNow = nLen - 1;
+      const breakoutList = [], formingList = [], warningList = [];
+      let patternHeight = 0.0;
+      let positionNote = '패턴 형성 탐색 구간';
 
-      const c_now = C[n - 1], c_prev = C[n - 2];
-      const v_now = V[n - 1], v_prev = V[n - 2];
+      const fmtP = (v) => formatQuantPrice(v, meta.symbol, meta.market, meta.currency);
+      const roundP = (v) => isKoreanAsset(meta.symbol, meta.market, meta.currency) ? Math.round(v) : Number(Number(v).toFixed(2));
 
-      // 1. Bull Flag
-      if (n >= 25) {
-        const p_start = C[n - 22];
-        const p_peak = Math.max(...H.slice(n - 15, n - 6));
-        const f_high = Math.max(...H.slice(n - 7, n - 1));
-        const f_low = Math.min(...L.slice(n - 7, n - 1));
-        const pole_gain = p_start > 0 ? (p_peak / p_start - 1.0) : 0.0;
-        const vRecent = V.slice(n - 7, n - 1).reduce((a, b) => a + b, 0) / 6;
-        const vPrior = V.slice(n - 15, n - 7).reduce((a, b) => a + b, 0) / 8;
-        if (pole_gain >= 0.12 && vRecent < vPrior) {
-          if (c_now > f_high && c_prev <= f_high && v_now >= v_prev) {
-            breakout_list.push('불플래그 상단돌파');
-            pattern_height = Math.max(pattern_height, p_peak - p_start);
-            position_note = '선행 급등 후 깃발형 수렴을 마치고 거래량 동반 상단 돌파 완료';
-          } else if (c_now >= f_low && c_now <= f_high) {
-            forming_list.push('불플래그 수렴진행');
-            position_note = '선행 급등 후 거래량 감소 깃발형 조정 구간 (상단 돌파 대기)';
+      const cNow = C[nLen - 1], cPrev = C[nLen - 2];
+      const vNow = V[nLen - 1], vPrev = V[nLen - 2];
+
+      // ① 삼각수렴 (Triangle)
+      const triItem = {
+        id: 'TRIANGLE', name: '① 삼각수렴', subtype: '변동성 응축 탐색', status: 'NEUTRAL', status_label: '탐색중', progress: 25,
+        key_level: '-', desc: '위아래 주가 진폭이 좁아지며 에너지를 모으는 삼각형 수렴 구간인지 탐색 중입니다.', lines: []
+      };
+      if (nLen >= 25) {
+        const peaks = [...H.slice(nLen - 21, nLen - 1)].sort((a, b) => a - b).slice(-3);
+        const resLine = peaks[2];
+        const flatTop = resLine > 0 ? ((peaks[2] - peaks[0]) / resLine <= 0.025) : false;
+        const l1 = Math.min(...L.slice(nLen - 21, nLen - 11));
+        const l2 = Math.min(...L.slice(nLen - 11, nLen - 1));
+        const h1 = Math.max(...H.slice(nLen - 21, nLen - 11));
+        const h2 = Math.max(...H.slice(nLen - 11, nLen - 1));
+
+        if (flatTop && l2 > l1 * 1.012) {
+          triItem.key_level = `저항 ${fmtP(resLine)}`;
+          triItem.lines = [
+            { x1: Math.max(0, idxNow - 20), y1: roundP(resLine), x2: idxNow, y2: roundP(resLine), color: '#10b981', label: '삼각저항' },
+            { x1: Math.max(0, idxNow - 20), y1: roundP(l1), x2: idxNow, y2: roundP(l2), color: '#38bdf8', label: '저점지지' }
+          ];
+          if (cNow > resLine && cPrev <= resLine) {
+            Object.assign(triItem, { subtype: '어센딩 삼각돌파', status: 'BREAKOUT', status_label: '돌파완성', progress: 100, desc: `저점을 높이며 천장 저항선(${fmtP(resLine)})을 강하게 뚫어낸 상승 신호입니다.` });
+            breakoutList.push('어센딩삼각 돌파');
+            patternHeight = Math.max(patternHeight, resLine - l1);
+            positionNote = '저점을 높이며 수평 저항선을 상향 돌파 완료';
+          } else if (cNow >= resLine * 0.94) {
+            const prog = Math.min(92, Math.max(60, Math.round((cNow / resLine) * 90)));
+            Object.assign(triItem, { subtype: '어센딩 수렴진행', status: 'FORMING', status_label: '수렴진행', progress: prog, desc: `바닥이 점점 높아지며 저항선(${fmtP(resLine)}) 돌파 직전까지 힘을 모으고 있습니다.` });
+            formingList.push('어센딩삼각 수렴');
+            positionNote = '수평 저항선 직전까지 저점을 높이며 에너지 응축 중';
           }
+        } else if (h2 < h1 * 0.985 && l2 > l1 * 1.012) {
+          triItem.key_level = `상단 ${fmtP(h2)}`;
+          triItem.lines = [
+            { x1: Math.max(0, idxNow - 20), y1: roundP(h1), x2: idxNow, y2: roundP(h2), color: '#f59e0b', label: '수렴상단' },
+            { x1: Math.max(0, idxNow - 20), y1: roundP(l1), x2: idxNow, y2: roundP(l2), color: '#38bdf8', label: '수렴하단' }
+          ];
+          if (cNow > h2) {
+            Object.assign(triItem, { subtype: '대칭삼각 상방돌파', status: 'BREAKOUT', status_label: '돌파완성', progress: 100, desc: `대칭 삼각형 수렴 끝자락에서 상단선(${fmtP(h2)})을 위로 돌파했습니다.` });
+            breakoutList.push('대칭삼각 돌파');
+            patternHeight = Math.max(patternHeight, h1 - l1);
+          } else {
+            Object.assign(triItem, { subtype: '대칭 삼각수렴', status: 'FORMING', status_label: '수렴진행', progress: 70, desc: `매수·매도 힘이 팽팽하게 좁혀지는 구간으로, ${fmtP(h2)} 돌파 여부가 핵심입니다.` });
+            formingList.push('대칭삼각 수렴');
+          }
+        } else if (l1 > 0 && Math.abs(l2 - l1) / l1 <= 0.02 && h2 < h1 * 0.97) {
+          Object.assign(triItem, { subtype: '디센딩 하방압력', status: 'WARNING', status_label: '이탈주의', progress: 75, key_level: `지지 ${fmtP(l2)}`, desc: `고점이 점점 낮아지며 바닥 지지선(${fmtP(l2)})을 압박하고 있어 이탈에 주의해야 합니다.` });
+          triItem.lines = [{ x1: Math.max(0, idxNow - 20), y1: roundP(l2), x2: idxNow, y2: roundP(l2), color: '#ef4444', label: '이탈주의선' }];
+          warningList.push('디센딩삼각 주의');
         }
       }
 
-      // 2. Falling Wedge & Rising Wedge
-      if (n >= 20) {
-        const hw = H.slice(n - 16, n - 1);
-        const lw = L.slice(n - 16, n - 1);
+      // ② 쐐기형 (Wedge)
+      const wedgeItem = {
+        id: 'WEDGE', name: '② 쐐기형', subtype: '추세선 기울기 탐색', status: 'NEUTRAL', status_label: '탐색중', progress: 20,
+        key_level: '-', desc: '고점과 저점이 한쪽 방향으로 뾰족하게 좁혀지는 쐐기형 추세 전환 구간을 탐색 중입니다.', lines: []
+      };
+      if (nLen >= 20) {
+        const hw = H.slice(nLen - 16, nLen - 1);
+        const lw = L.slice(nLen - 16, nLen - 1);
         const sh = calcSlopePct(hw), sl = calcSlopePct(lw);
-        if (sh < -0.15 && sl < 0 && sh < sl * 1.15) {
-          const w_res = Math.max(...H.slice(n - 6, n - 1));
-          if (c_now > w_res && c_prev <= w_res) {
-            breakout_list.push('하락쐐기 상단돌파');
-            pattern_height = Math.max(pattern_height, Math.max(...hw) - Math.min(...lw));
-            position_note = '하락쐐기 수렴 말단에서 상단 저항선 상향 돌파 완료';
-          } else if (c_now >= lw[lw.length - 1]) {
-            forming_list.push('하락쐐기 말단수렴');
-            position_note = '하락쐐기 끝자락 수렴 중 (추세선 돌파 임박 위치)';
+        const wRes = Math.max(...H.slice(nLen - 6, nLen - 1));
+        const wSup = Math.min(...L.slice(nLen - 6, nLen - 1));
+
+        if (sh < -0.12 && sl < 0 && sh < sl * 1.1) {
+          wedgeItem.key_level = `돌파선 ${fmtP(wRes)}`;
+          wedgeItem.lines = [
+            { x1: Math.max(0, idxNow - 15), y1: roundP(H[nLen - 16]), x2: idxNow, y2: roundP(wRes), color: '#10b981', label: '하락쐐기상단' },
+            { x1: Math.max(0, idxNow - 15), y1: roundP(L[nLen - 16]), x2: idxNow, y2: roundP(wSup), color: '#38bdf8', label: '쐐기하단' }
+          ];
+          if (cNow > wRes && cPrev <= wRes) {
+            Object.assign(wedgeItem, { subtype: '폴링웨지(하락쐐기) 돌파', status: 'BREAKOUT', status_label: '돌파완성', progress: 100, desc: `하락 쐐기 끝에서 위쪽 하락 추세선(${fmtP(wRes)})을 뚫고 상승 전환했습니다.` });
+            breakoutList.push('하락쐐기 돌파');
+            patternHeight = Math.max(patternHeight, Math.max(...hw) - Math.min(...lw));
+            positionNote = '하락쐐기 수렴 말단에서 상단 저항선 상향 돌파 완료';
+          } else if (cNow >= wSup) {
+            Object.assign(wedgeItem, { subtype: '폴링웨지(하락쐐기) 말단', status: 'FORMING', status_label: '수렴진행', progress: 75, desc: `하락 폭이 갈수록 줄어드는 하락 쐐기 말단으로, ${fmtP(wRes)} 돌파 시 반등이 기대됩니다.` });
+            formingList.push('하락쐐기 수렴');
+            positionNote = '하락쐐기 끝자락 수렴 중 (추세선 돌파 임박 위치)';
           }
-        }
-        if (sh > 0 && sl > 0.15 && sl > sh * 1.25) {
-          warning_list.push('상승쐐기 고점경계');
-          position_note = '상승쐐기 고점 수렴 구간 (하단 이탈 및 차익매물 경계 위치)';
+        } else if (sh > 0 && sl > 0.12 && sl > sh * 1.2) {
+          Object.assign(wedgeItem, { subtype: '라이징웨지(상승쐐기)', status: 'WARNING', status_label: '고점경고', progress: 80, key_level: `하단 ${fmtP(wSup)}`, desc: `주가는 오르지만 탄력이 둔화되는 상승 쐐기 형태로, 하단선(${fmtP(wSup)}) 이탈 시 급락을 경계해야 합니다.` });
+          wedgeItem.lines = [{ x1: Math.max(0, idxNow - 15), y1: roundP(L[nLen - 16]), x2: idxNow, y2: roundP(wSup), color: '#ef4444', label: '상승쐐기하단' }];
+          warningList.push('상승쐐기 주의');
+          positionNote = '상승쐐기 고점 수렴 구간 (하단 이탈 경계 위치)';
         }
       }
 
-      // 3. Ascending Triangle
-      if (n >= 25) {
-        const peaks = [...H.slice(n - 21, n - 1)].sort((a, b) => a - b).slice(-3);
-        const flat_top = peaks[2] > 0 ? ((peaks[2] - peaks[0]) / peaks[2] <= 0.02) : false;
-        const l1 = Math.min(...L.slice(n - 21, n - 11));
-        const l2 = Math.min(...L.slice(n - 11, n - 1));
-        const res_line = peaks[2];
-        if (flat_top && l2 > l1 * 1.015) {
-          if (c_now > res_line && c_prev <= res_line) {
-            breakout_list.push('어센딩삼각 돌파');
-            pattern_height = Math.max(pattern_height, res_line - l1);
-            position_note = '저점을 높이며 수평 저항선을 강하게 상향 돌파 완료';
-          } else if (c_now >= res_line * 0.96) {
-            forming_list.push('어센딩삼각 저항압박');
-            position_note = '수평 저항선 직전까지 저점을 높이며 에너지 응축 중';
+      // ③ 플래그 (Bull Flag)
+      const flagItem = {
+        id: 'FLAG', name: '③ 플래그(깃발)', subtype: '급등 후 조정 탐색', status: 'NEUTRAL', status_label: '탐색중', progress: 20,
+        key_level: '-', desc: '강한 급등(깃대) 이후 거래량이 줄어들며 옆으로 쉬어가는 깃발형 눌림목인지 탐색 중입니다.', lines: []
+      };
+      if (nLen >= 25) {
+        const pStart = C[nLen - 24];
+        const pPeak = Math.max(...H.slice(nLen - 16, nLen - 6));
+        const fHigh = Math.max(...H.slice(nLen - 7, nLen - 1));
+        const fLow = Math.min(...L.slice(nLen - 7, nLen - 1));
+        const poleGain = pStart > 0 ? (pPeak / pStart - 1.0) : 0.0;
+        const vRecent = V.slice(nLen - 7, nLen - 1).reduce((a, b) => a + b, 0) / 6;
+        const vPrior = V.slice(nLen - 16, nLen - 7).reduce((a, b) => a + b, 0) / 9;
+
+        if (poleGain >= 0.10 && vRecent < vPrior) {
+          flagItem.key_level = `채널상단 ${fmtP(fHigh)}`;
+          flagItem.lines = [
+            { x1: Math.max(0, idxNow - 7), y1: roundP(fHigh), x2: idxNow, y2: roundP(fHigh), color: '#10b981', label: '플래그상단' },
+            { x1: Math.max(0, idxNow - 7), y1: roundP(fLow), x2: idxNow, y2: roundP(fLow), color: '#64748b', label: '플래그하단' }
+          ];
+          if (cNow > fHigh && cPrev <= fHigh && vNow >= vPrev) {
+            Object.assign(flagItem, { subtype: '불플래그 상단돌파', status: 'BREAKOUT', status_label: '돌파완성', progress: 100, desc: `급등 후 짧은 깃발형 휴식을 마치고 채널 상단(${fmtP(fHigh)})을 거래량과 함께 재돌파했습니다.` });
+            breakoutList.push('불플래그 돌파');
+            patternHeight = Math.max(patternHeight, pPeak - pStart);
+            positionNote = '선행 급등 후 깃발형 수렴을 마치고 거래량 동반 상단 돌파 완료';
+          } else if (cNow >= fLow && cNow <= fHigh) {
+            Object.assign(flagItem, { subtype: '불플래그 조정진행', status: 'FORMING', status_label: '수렴진행', progress: 72, desc: `급등 후 거래량이 줄며 건전한 깃발형 눌림목(${fmtP(fLow)}~${fmtP(fHigh)})을 만드는 중입니다.` });
+            formingList.push('불플래그 수렴');
+            positionNote = '선행 급등 후 거래량 감소 깃발형 조정 구간 (상단 돌파 대기)';
           }
         }
       }
 
-      // 4. Inverse H&S / Head & Shoulders & 5. Double Top
-      if (n >= 48) {
-        const s1_l = Math.min(...L.slice(n - 46, n - 31)), s2_l = Math.min(...L.slice(n - 31, n - 16)), s3_l = Math.min(...L.slice(n - 16, n - 1));
-        const s1_h = Math.max(...H.slice(n - 46, n - 31)), s2_h = Math.max(...H.slice(n - 31, n - 16)), s3_h = Math.max(...H.slice(n - 16, n - 1));
-        const neck_inv = Math.max(Math.max(...H.slice(n - 35, n - 25)), Math.max(...H.slice(n - 20, n - 10)));
+      // ④ 쌍봉 / 쌍바닥 (Double Top & Bottom)
+      const doubleItem = {
+        id: 'DOUBLE', name: '④ 쌍봉·쌍바닥', subtype: '전고·전저점 대칭 탐색', status: 'NEUTRAL', status_label: '탐색중', progress: 20,
+        key_level: '-', desc: '비슷한 가격대에서 두 번 고점을 찍고 밀리는지(쌍봉), 두 번 바닥을 다지고 반등하는지(쌍바닥) 탐색 중입니다.', lines: []
+      };
+      if (nLen >= 35) {
+        const pk1 = Math.max(...H.slice(nLen - 32, nLen - 16)), pk2 = Math.max(...H.slice(nLen - 16, nLen - 1));
+        const trMid = Math.min(...L.slice(nLen - 24, nLen - 8));
+        const bt1 = Math.min(...L.slice(nLen - 32, nLen - 16)), bt2 = Math.min(...L.slice(nLen - 16, nLen - 1));
+        const nkMid = Math.max(...H.slice(nLen - 24, nLen - 8));
 
-        if (s1_l > 0 && s2_l < s1_l * 0.97 && s2_l < s3_l * 0.97 && Math.abs(s1_l - s3_l) / s1_l <= 0.06) {
-          if (c_now > neck_inv && c_prev <= neck_inv) {
-            breakout_list.push('역헤드앤숄더 넥라인돌파');
-            pattern_height = Math.max(pattern_height, neck_inv - s2_l);
-            position_note = '역헤드앤숄더 우측 어깨 완성 후 넥라인 상향 돌파 완료';
-          } else if (c_now >= s3_l * 1.02) {
-            forming_list.push('역헤드앤숄더 우어깨형성');
-            position_note = '역헤드앤숄더 우측 어깨 지지 후 넥라인 돌파 시도 구간';
+        if (pk1 > 0 && Math.abs(pk1 - pk2) / pk1 <= 0.03 && cNow < pk2 * 0.97) {
+          Object.assign(doubleItem, { subtype: '쌍봉(Double Top) 저항', status: 'WARNING', status_label: '고점경고', progress: 85, key_level: `넥라인 ${fmtP(trMid)}`, desc: `직전 고점(${fmtP(pk1)})을 넘지 못하고 두 번째 고점에서 밀려나 ${fmtP(trMid)} 이탈을 조심해야 합니다.` });
+          doubleItem.lines = [{ x1: Math.max(0, idxNow - 30), y1: roundP(trMid), x2: idxNow, y2: roundP(trMid), color: '#ef4444', label: '쌍봉넥라인' }];
+          warningList.push('쌍봉 저항주의');
+          positionNote = '전고점 부근 쌍봉 저항 확인 후 눌림·이탈 경계 구간';
+        } else if (bt1 > 0 && Math.abs(bt1 - bt2) / bt1 <= 0.03 && cNow > bt2 * 1.02) {
+          doubleItem.key_level = `넥라인 ${fmtP(nkMid)}`;
+          doubleItem.lines = [{ x1: Math.max(0, idxNow - 30), y1: roundP(nkMid), x2: idxNow, y2: roundP(nkMid), color: '#10b981', label: '쌍바닥넥라인' }];
+          if (cNow > nkMid && cPrev <= nkMid) {
+            Object.assign(doubleItem, { subtype: '쌍바닥(Double Bottom) 돌파', status: 'BREAKOUT', status_label: '돌파완성', progress: 100, desc: `이중바닥(${fmtP(bt2)}) 지지를 확인한 뒤 중간 고점 넥라인(${fmtP(nkMid)})을 돌파했습니다.` });
+            breakoutList.push('쌍바닥 넥라인돌파');
+            patternHeight = Math.max(patternHeight, nkMid - bt2);
+          } else {
+            const prog = nkMid > 0 ? Math.min(88, Math.max(55, Math.round((cNow / nkMid) * 85))) : 65;
+            Object.assign(doubleItem, { subtype: '쌍바닥 지지반등', status: 'FORMING', status_label: '수렴진행', progress: prog, desc: `이중바닥(${fmtP(bt2)})을 딛고 올라서서 넥라인(${fmtP(nkMid)}) 돌파를 시도 중입니다.` });
+            formingList.push('쌍바닥 반등중');
           }
-        }
-
-        const vRecent15 = V.slice(n - 16, n - 1).reduce((a, b) => a + b, 0) / 15;
-        const vPrior15 = V.slice(n - 46, n - 31).reduce((a, b) => a + b, 0) / 15;
-        if (s2_h > s1_h * 1.03 && s2_h > s3_h * 1.03 && vRecent15 < vPrior15) {
-          warning_list.push('헤드앤숄더 고점경고');
-          position_note = '고점 헤드앤숄더 우측 어깨 형성 중 (넥라인 이탈 주의 위치)';
-        }
-
-        const pk1 = Math.max(...H.slice(n - 31, n - 15)), pk2 = Math.max(...H.slice(n - 15, n - 1));
-        if (pk1 > 0 && Math.abs(pk1 - pk2) / pk1 <= 0.025 && c_now < pk2 * 0.975) {
-          warning_list.push('쌍봉 고점저항 주의');
-          position_note = '전고점 부근 쌍봉 저항 확인 후 눌림·이탈 경계 구간';
         }
       }
 
-      let score_delta = breakout_list.length > 0 ? 10 : (forming_list.length > 0 ? 5 : 0);
-      if (warning_list.length > 0) score_delta -= 15;
+      // ⑤ 헤드앤숄더 / 역헤드앤숄더
+      const hsItem = {
+        id: 'HEAD_SHOULDER', name: '⑤ 헤드앤숄더', subtype: '3봉 바닥·고점 전환 탐색', status: 'NEUTRAL', status_label: '탐색중', progress: 20,
+        key_level: '-', desc: '왼쪽 어깨·가운데 머리·오른쪽 어깨의 3개 봉우리로 큰 추세가 뒤집히는 구간인지 탐색 중입니다.', lines: []
+      };
+      if (nLen >= 48) {
+        const s1L = Math.min(...L.slice(nLen - 46, nLen - 31)), s2L = Math.min(...L.slice(nLen - 31, nLen - 16)), s3L = Math.min(...L.slice(nLen - 16, nLen - 1));
+        const s1H = Math.max(...H.slice(nLen - 46, nLen - 31)), s2H = Math.max(...H.slice(nLen - 31, nLen - 16)), s3H = Math.max(...H.slice(nLen - 16, nLen - 1));
+        const neckInv = Math.max(Math.max(...H.slice(nLen - 35, nLen - 25)), Math.max(...H.slice(nLen - 20, nLen - 10)));
+        const neckTop = Math.min(Math.min(...L.slice(nLen - 35, nLen - 25)), Math.min(...L.slice(nLen - 20, nLen - 10)));
 
-      return { breakout: breakout_list, forming: forming_list, warning: warning_list, score_delta, pattern_height, position_note };
+        if (s1L > 0 && s2L < s1L * 0.97 && s2L < s3L * 0.97 && Math.abs(s1L - s3L) / s1L <= 0.07) {
+          hsItem.key_level = `넥라인 ${fmtP(neckInv)}`;
+          hsItem.lines = [{ x1: Math.max(0, idxNow - 45), y1: roundP(neckInv), x2: idxNow, y2: roundP(neckInv), color: '#10b981', label: '역헤숄넥라인' }];
+          if (cNow > neckInv && cPrev <= neckInv) {
+            Object.assign(hsItem, { subtype: '역헤드앤숄더 돌파', status: 'BREAKOUT', status_label: '돌파완성', progress: 100, desc: `바닥권 3중 저점(역헤드앤숄더) 완성 후 목선(${fmtP(neckInv)})을 강하게 상향 돌파했습니다.` });
+            breakoutList.push('역헤드앤숄더 돌파');
+            patternHeight = Math.max(patternHeight, neckInv - s2L);
+            positionNote = '역헤드앤숄더 우측 어깨 완성 후 넥라인 상향 돌파 완료';
+          } else if (cNow >= s3L * 1.015) {
+            const prog = neckInv > 0 ? Math.min(90, Math.max(60, Math.round((cNow / neckInv) * 88))) : 70;
+            Object.assign(hsItem, { subtype: '역헤드앤숄더 우어깨', status: 'FORMING', status_label: '수렴진행', progress: prog, desc: `오른쪽 어깨(${fmtP(s3L)})를 다지며 목선(${fmtP(neckInv)}) 돌파를 노리는 바닥 탈출 초입입니다.` });
+            formingList.push('역헤드앤숄더 형성');
+            positionNote = '역헤드앤숄더 우측 어깨 지지 후 넥라인 돌파 시도 구간';
+          }
+        } else if (s2H > s1H * 1.03 && s2H > s3H * 1.03 && (V.slice(nLen - 16, nLen - 1).reduce((a, b) => a + b, 0) / 15) < (V.slice(nLen - 46, nLen - 31).reduce((a, b) => a + b, 0) / 15)) {
+          Object.assign(hsItem, { subtype: '헤드앤숄더 고점형', status: 'WARNING', status_label: '고점경고', progress: 80, key_level: `넥라인 ${fmtP(neckTop)}`, desc: `고점에서 오른쪽 어깨 거래량이 줄어들며 힘이 빠지고 있어 목선(${fmtP(neckTop)}) 이탈에 주의해야 합니다.` });
+          hsItem.lines = [{ x1: Math.max(0, idxNow - 45), y1: roundP(neckTop), x2: idxNow, y2: roundP(neckTop), color: '#ef4444', label: 'H&S이탈선' }];
+          warningList.push('헤드앤숄더 경고');
+          positionNote = '고점 헤드앤숄더 우측 어깨 형성 중 (넥라인 이탈 주의 위치)';
+        }
+      }
+
+      let scoreDelta = breakoutList.length > 0 ? 10 : (formingList.length > 0 ? 5 : 0);
+      if (warningList.length > 0) scoreDelta -= 15;
+
+      return {
+        breakout: breakoutList,
+        forming: formingList,
+        warning: warningList,
+        score_delta: scoreDelta,
+        pattern_height: patternHeight,
+        position_note: positionNote,
+        patterns_5: [triItem, wedgeItem, flagItem, doubleItem, hsItem]
+      };
     }
 
     function analyzePrimeSniper2(candles, meta, defenseInfo) {
       const n = candles.length;
-      const isKR = meta.currency === 'KRW' || (meta.symbol && (meta.symbol.endsWith('.KS') || meta.symbol.endsWith('.KQ')));
+      const isKR = isKoreanAsset(meta.symbol, meta.market, meta.currency);
       const cur = isKR ? 'KRW' : 'USD';
       const roundPrice = (v) => isKR ? Math.round(v) : Number(Number(v).toFixed(2));
+      const fmtP = (v) => formatQuantPrice(v, meta.symbol, meta.market, meta.currency);
 
       const O = candles.map(d => d.open);
       const H = candles.map(d => d.high);
@@ -1057,7 +1235,7 @@
       const C = candles.map(d => d.close);
       const V = candles.map(d => d.volume);
 
-      // F1: 26일 누적 수급 양수막대 nRes
+      // F1: 26일 누적 수급 양수막대 nRes > 0 (20점)
       const signedVol = C.map((c, i) => c > O[i] ? V[i] : (c < O[i] ? -V[i] : 0));
       const nRes = new Array(n).fill(0);
       for (let i = 25; i < n; i++) {
@@ -1068,8 +1246,14 @@
       const f1Series = nRes.map((v, i) => i >= 25 && v > 0);
       const f1Ok = f1Series[n - 1];
       const f1Score = f1Ok ? 20 : (nRes[n - 1] > nRes[n - 2] ? 8 : 0);
+      const nResInt = Math.round(nRes[n - 1]);
+      const f1Detail = f1Ok
+        ? `매수 거래량 우세(nRes +${nResInt.toLocaleString()}) — 최근 26일간 주가가 오른 날(양봉)의 매수 거래량이 하락일보다 많아 매수 에너지가 탄탄하게 유입되었습니다.`
+        : (nRes[n - 1] > nRes[n - 2]
+          ? `수급 개선 시도(nRes ${nResInt.toLocaleString()}) — 누적 매도 잔량이 남아있으나 전일 대비 수치가 개선되며 매수세가 서서히 유입되고 있습니다.`
+          : `매도 거래량 우위(nRes ${nResInt.toLocaleString()}) — 최근 26일간 하락일 거래량이 많아 수급이 빠져나가는 구간이므로 양수(+) 전환이 필요합니다.`);
 
-      // F2: 중장기 정배열 EMA50 > EMA100 & WMA60 > SMA60
+      // F2: 중장기 정배열 EMA50 > EMA100 & WMA60 > SMA60 (20점)
       const ema50 = calcEMA(C, 50);
       const ema100 = calcEMA(C, 100);
       const sma60 = calcSMA(C, 60);
@@ -1079,8 +1263,13 @@
       const f2Series = C.map((_, i) => cEma[i] && cWma[i]);
       const f2Ok = f2Series[n - 1];
       const f2Score = (cEma[n - 1] ? 10 : 0) + (cWma[n - 1] ? 10 : 0);
+      const f2Detail = f2Ok
+        ? `중장기 상승 정배열 완성 — 50일선(${fmtP(ema50[n - 1])})이 100일선(${fmtP(ema100[n - 1])}) 위에 안정적으로 자리 잡아 큰 추세가 우상향 중입니다.`
+        : ((cEma[n - 1] || cWma[n - 1])
+          ? `이평선 배열 전환 과도기 — 단기 수급선이 고개를 들고 있으나 50일선(${fmtP(ema50[n - 1])})과 100일선(${fmtP(ema100[n - 1])})의 완전 정배열 안착이 더 필요합니다.`
+          : `중장기 역배열/혼조 — 50일선(${fmtP(ema50[n - 1])})이 100일선(${fmtP(ema100[n - 1])}) 아래에 있어 큰 물줄기가 조정 중이므로 추세 전환을 기다려야 합니다.`);
 
-      // F3: MID9 중심선 크로스업 (MA10 OR MA50) + 양봉
+      // F3: MID9 중심선 크로스업 (MA10 OR MA50) + 양봉 (20점)
       const mid9 = new Array(n).fill(null);
       for (let i = 8; i < n; i++) {
         let hh = -Infinity, ll = Infinity;
@@ -1094,26 +1283,40 @@
       const ma50 = calcSMA(C, 50);
       const cross10 = C.map((_, i) => i >= 10 && mid9[i - 1] != null && ma10[i - 1] != null && mid9[i - 1] <= ma10[i - 1] && mid9[i] > ma10[i]);
       const cross50 = C.map((_, i) => i >= 50 && mid9[i - 1] != null && ma50[i - 1] != null && mid9[i - 1] <= ma50[i - 1] && mid9[i] > ma50[i]);
+      const mid9CrossUpSeries = C.map((_, i) => cross10[i] || cross50[i]);
       const bullC = C.map((c, i) => c > O[i]);
-      const f3Series = C.map((_, i) => (cross10[i] || cross50[i]) && bullC[i]);
+      const f3Series = C.map((_, i) => mid9CrossUpSeries[i] && bullC[i]);
       const f3Ok = f3Series[n - 1];
       const f3Score = f3Ok ? 20 : ((mid9[n - 1] > ma10[n - 1] && bullC[n - 1]) ? 12 : (mid9[n - 1] > mid9[n - 2] ? 5 : 0));
+      const f3Detail = f3Ok
+        ? `★ 결정적 방아쇠 발동! 9일 중심선(${fmtP(mid9[n - 1])})이 ${cross10[n - 1] ? '10일선' : '50일선'}을 당일 양봉으로 상향 돌파(CrossUp)하며 매수 신호를 점화했습니다.`
+        : (mid9[n - 1] > ma10[n - 1]
+          ? `10일선(${fmtP(ma10[n - 1])}) 상회 순항 중 — 이미 중심선(${fmtP(mid9[n - 1])})이 단기선 위에 올라타 있으나 오늘 처음 돌파하는 CrossUp 봉은 아닙니다.`
+          : `중심선 CrossUp 대기 — 현재 9일 중심선(${fmtP(mid9[n - 1])})이 10일선(${fmtP(ma10[n - 1])})·50일선(${fmtP(ma50[n - 1])}) 아래에 있어 돌파 방아쇠가 아직 당겨지지 않았습니다.`);
 
-      // F4: ZLMA(20) 추세 정렬 & 눌림목 지지 터치
+      // F4: ZLMA(20) 정렬 & CountIf(TOUCH, 3) >= 1 (20점)
       const baseEma = calcEMA(C, 20);
       const diffZ = C.map((c, i) => baseEma[i] != null ? (2.0 * c - baseEma[i]) : null);
       const zlma20 = calcEMA(diffZ, 20);
       const zAlign = C.map((_, i) => i >= 19 && zlma20[i] != null && baseEma[i] != null && zlma20[i] > baseEma[i]);
-      const zTouch = C.map((_, i) => i >= 20 && zlma20[i] != null && zlma20[i - 1] != null && ((L[i] <= zlma20[i] && C[i] > zlma20[i]) || (L[i - 1] <= zlma20[i - 1] && L[i] > zlma20[i])));
-      const zStrong = C.map((_, i) => zAlign[i] && i >= 20 && L[i - 1] <= zlma20[i - 1] && L[i] > zlma20[i]);
-      const f4Series = C.map((_, i) => zAlign[i] && zTouch[i]);
+      const zTouchBar = C.map((_, i) => i >= 20 && zlma20[i] != null && zlma20[i - 1] != null && ((L[i] <= zlma20[i] && C[i] > zlma20[i]) || (L[i - 1] <= zlma20[i - 1] && L[i] > zlma20[i])));
+      const zTouchOk = zTouchBar.map((_, i) => {
+        if (i < 20) return false;
+        return Boolean(zTouchBar[i] || zTouchBar[i - 1] || zTouchBar[i - 2]);
+      });
+      const f4Series = C.map((_, i) => zAlign[i] && zTouchOk[i]);
       const f4Ok = f4Series[n - 1];
       const f4Score = f4Ok ? 20 : ((zAlign[n - 1] && C[n - 1] > zlma20[n - 1]) ? 12 : (zAlign[n - 1] ? 6 : 0));
+      const f4Detail = f4Ok
+        ? `생명선 ZLMA(${fmtP(zlma20[n - 1])}) 눌림목 지지 확인! — ${zTouchBar[n - 1] ? '당일 장중' : '최근 3거래일 내'} 생명선 지지를 딛고 올라선 뒤 무지연 추세선 정렬이 탄탄하게 유지되고 있습니다.`
+        : (zAlign[n - 1]
+          ? `추세 정렬 양호 · 지지선 이격 — 주가가 ZLMA(${fmtP(zlma20[n - 1])}) 위에서 상승 중이나 최근 3거래일 내 생명선 터치(눌림목) 이력이 없어 추격 구간입니다.`
+          : `생명선 ZLMA(${fmtP(zlma20[n - 1])}) 하회/대기 — 주가가 단기 생명선 아래에 머물러 있어 지지선 위로 안착하는 흐름이 먼저 필요합니다.`);
 
-      // F5: 거래량 · 파워캔들 · TRIX(12) + 5대 차트패턴
+      // F5: 거래량 · 강화 POWER_CANDLE((C-O)>=(H-C) & C>(H+L)/2) · TRIX(12) + 5대 차트패턴 (20점)
       const vma5 = calcSMA(V, 5);
       const volOk = C.map((_, i) => i >= 4 && (V[i] >= V[i - 1] || (vma5[i] != null && V[i] >= vma5[i])));
-      const pwrOk = C.map((_, i) => C[i] >= O[i] || C[i] > L[i] * 1.005);
+      const pwrOk = C.map((_, i) => ((C[i] - O[i]) >= (H[i] - C[i])) && (C[i] > (H[i] + L[i]) / 2.0));
       const e1 = calcEMA(C, 12);
       const e2 = calcEMA(e1, 12);
       const e3 = calcEMA(e2, 12);
@@ -1122,17 +1325,20 @@
       const f5Series = C.map((_, i) => volOk[i] && pwrOk[i] && trixOk[i]);
       const f5Ok = f5Series[n - 1];
 
-      const pat = analyze5PatternsPosition(H, L, C, V);
+      const pat = analyze5PatternsPosition(H, L, C, V, meta);
       const baseF5 = (volOk[n - 1] ? 4 : 0) + (pwrOk[n - 1] ? 3 : 0) + (trixOk[n - 1] ? 3 : 0);
       const f5Score = Math.max(0, Math.min(20, baseF5 + pat.score_delta));
 
-      // Exact Trigger: ALL-PASS & First CrossUp & Defense Filter OK
-      const allPassSeries = C.map((_, i) => f1Series[i] && f2Series[i] && f3Series[i] && f4Series[i] && f5Series[i]);
-      const firstCrossUpSeries = allPassSeries.map((v, i) => v && (i === 0 || !allPassSeries[i - 1]));
-      const isFirstCrossUp = Boolean(firstCrossUpSeries[n - 1]);
+      const pwrTxt = pwrOk[n - 1]
+        ? '강세 파워캔들(O·몸통>윗꼬리)'
+        : (C[n - 1] > O[n - 1] ? '파워캔들 미달(X·양봉이나 윗꼬리 길어 매물저항)' : '파워캔들 미달(X·음봉 마감)');
+      const patStr = (pat.breakout[0] || pat.forming[0] || pat.warning[0] || '특이 패턴 탐색 중');
+      const f5Detail = `${volOk[n - 1] ? '거래량 유입(O)' : '거래량 부족(X)'} · ${pwrTxt} · ${trixOk[n - 1] ? 'TRIX 양호(O)' : 'TRIX 둔화(X)'} — 현재 차트 패턴은 [${patStr}] 상태입니다.`;
 
       const filterOk = defenseInfo.filter_ok;
-      const isExactTrigger = Boolean(isFirstCrossUp && filterOk);
+      const hasMid9Crossup = Boolean(mid9CrossUpSeries[n - 1]);
+      const allConditionsMet = Boolean(f1Ok && f2Ok && f3Ok && f4Ok && f5Ok && hasMid9Crossup && filterOk);
+      const isExactTrigger = allConditionsMet;
 
       const rawScore = Math.round(f1Score + f2Score + f3Score + f4Score + f5Score);
       const totalScore = isExactTrigger ? Math.max(rawScore, 92) : (!filterOk ? Math.min(rawScore, 49) : Math.min(rawScore, 84));
@@ -1149,14 +1355,13 @@
       } else if (f2Ok && !f4Ok && !f3Ok) {
         waveStage = { step: 2, title: '2단계 · 정배열 순항/눌림 대기', desc: '큰 추세는 살아있으나 ZLMA(20) 맥점 터치 전 숨고르기 위치' };
       } else if ((f1Ok || f2Ok) && (f4Ok || pat.forming.length > 0) && !isExactTrigger) {
-        waveStage = { step: 3, title: '3단계 · 맥점 응축/돌파 직전', desc: '지지선 테스트 및 패턴 수렴 말단 구간 (크로스업 임박)' };
+        waveStage = { step: 3, title: '3단계 · 맥점 응축/돌파 직전', desc: '눌림목 지지 확인 후 MID9 크로스업 방아쇠 대기 구간' };
       } else if (isExactTrigger || pat.breakout.length > 0) {
-        waveStage = { step: 4, title: '4단계 · 황금맥점 돌파 포착', desc: '전 조건 동시 충족 + 첫 크로스업 완성 (최적 공략 위치)' };
+        waveStage = { step: 4, title: '4단계 · 황금맥점 돌파 포착', desc: '5대 조건 ALL-PASS + MID9 크로스업 완성 (최적 공략 위치)' };
       } else {
         waveStage = { step: 2, title: '2단계 · 추세 정비 구간', desc: '일부 지표 혼조세로 추가 수급 유입 확인 필요' };
       }
 
-      // Key prices
       const cLast = C[n - 1];
       let atrSum = 0;
       for (let j = 0; j < 14; j++) atrSum += (H[n - 1 - j] - L[n - 1 - j]);
@@ -1177,14 +1382,12 @@
         overheat: roundPrice(cLast + move * 1.55)
       };
 
-      const fmtP = (v) => isKR ? `${Number(v).toLocaleString('ko-KR')}원` : `$${Number(v).toFixed(2)}`;
-
       const subFormulas = [
-        { code: 'F1', name: '26일 수급양수막대', passed: f1Ok, score: f1Score, max: 20, detail: `nRes ${Math.round(nRes[n - 1]).toLocaleString()}` },
-        { code: 'F2', name: '중장기 정배열', passed: f2Ok, score: f2Score, max: 20, detail: f2Ok ? 'EMA50>100 & WMA60>SMA60' : '이평 배열 미완성' },
-        { code: 'F3', name: 'MID9 중심선 돌파', passed: f3Ok, score: f3Score, max: 20, detail: cross10[n - 1] ? 'MA10 돌파' : (cross50[n - 1] ? 'MA50 돌파' : '미돌파') },
-        { code: 'F4', name: 'ZLMA(20) 눌림지지', passed: f4Ok, score: f4Score, max: 20, detail: zStrong[n - 1] ? '강한 저가돌파' : (f4Ok ? '지지 반등' : '지지 대기') },
-        { code: 'F5', name: '모멘텀 & 5대패턴', passed: f5Ok && pat.warning.length === 0, score: f5Score, max: 20, detail: (pat.breakout[0] || pat.forming[0] || pat.warning[0] || (f5Ok ? 'TRIX·거래량 양호' : '모멘텀 약화')) }
+        { code: 'F1', name: '26일 수급양수막대', passed: f1Ok, score: f1Score, max: 20, guide: '최근 26일간 주가가 오른 날(양봉)의 매수 거래량이 내린 날보다 많은지 검증하는 안전장치입니다.', detail: f1Detail },
+        { code: 'F2', name: '중장기 정배열', passed: f2Ok, score: f2Score, max: 20, guide: '50일·60일 단중기 이평선이 100일 장기선 위에 놓여 큰 추세가 상승 방향인지 확인합니다.', detail: f2Detail },
+        { code: 'F3', name: 'MID9 중심선 돌파', passed: f3Ok, score: f3Score, max: 20, guide: '실제 진입 날짜를 결정하는 핵심 방아쇠로, 9일 중심선(MID9)이 10일선 또는 50일선을 양봉으로 상향 돌파(CrossUp)할 때 발동합니다.', detail: f3Detail },
+        { code: 'F4', name: 'ZLMA(20) 눌림지지', passed: f4Ok, score: f4Score, max: 20, guide: '반응이 빠른 20일 무지연 생명선(ZLMA)을 최근 3거래일 내 눌림목에서 딛고 반등하는지 판독합니다.', detail: f4Detail },
+        { code: 'F5', name: '모멘텀 & 5대패턴', passed: f5Ok && pat.warning.length === 0, score: f5Score, max: 20, guide: '거래량 유입, 몸통이 윗꼬리보다 긴 강세 파워캔들, TRIX 추세 및 5대 차트 패턴을 종합 평가합니다.', detail: f5Detail }
       ];
 
       const passedCnt = subFormulas.filter(x => x.passed).length;
@@ -1194,23 +1397,22 @@
       if (!filterOk) {
         coaching = `[진입금지 · ${totalScore}점] 핵심 수식 ${passedCnt}/5개 충족에도 방어 필터 위반(${defenseInfo.exclude_reasons.join(', ')})이 감지되었습니다. 현재 위치는 [${waveStage.title}]이며, 변동성 과열·매물 출회 리스크로 추격 매수를 금지합니다.`;
       } else if (isExactTrigger) {
+        const crossTarget = cross10[n - 1] ? '10일선' : '50일선';
         const patDesc = pat.breakout.length > 0 ? ` 동시에 [${pat.breakout.join(', ')}] 패턴까지 완성된 최상급 맥점입니다.` : '';
-        coaching = `[★ 타점포착 · ${totalScore}점] 5대 복합 수식이 당일 최초로 ALL-PASS 크로스업 되었습니다!${patDesc} 현재 위치는 [${waveStage.title}]로, 지지선(${fmtP(keyPrices.support)}) 이탈 전 종가 부근 공략이 유효하며 손절가(${fmtP(keyPrices.stop_loss)})를 엄수하세요.`;
+        coaching = `[★ 타점포착 · ${totalScore}점] 5대 복합 수식 ALL-PASS와 함께 MID9 중심선이 ${crossTarget}을 당일 크로스업 했습니다!${patDesc} 지지선(${fmtP(keyPrices.support)}) 이탈 전 종가 부근 공략이 유효하며 손절가(${fmtP(keyPrices.stop_loss)})를 엄수하세요.`;
       } else {
         const warnDesc = pat.warning.length > 0 ? ` 특히 [${pat.warning.join(', ')}] 경고가 감지되어 고점 추격을 주의해야 합니다.` : '';
-        coaching = `[${grade} · ${totalScore}점] 현재 주가는 [${waveStage.title}]에 있으며, 차트 패턴상 '${pat.position_note}' 구간입니다.${warnDesc} 정식 타점포착까지는 [${missingNames.join(', ') || '첫 돌파 트리거'}] 조건 완성이 남아 있으므로 지지선(${fmtP(keyPrices.support)}) 확인 후 대응하세요.`;
+        coaching = `[${grade} · ${totalScore}점] 현재 주가는 [${waveStage.title}]에 있으며, 차트 패턴상 '${pat.position_note}' 구간입니다.${warnDesc} 스캐너 정식 타점포착까지는 [${missingNames.join(', ') || 'MID9 크로스업'}] 조건 완성이 남아 있으므로 지지선(${fmtP(keyPrices.support)}) 확인 후 대응하세요.`;
       }
 
       const patBadge = (pat.warning[0] || pat.breakout[0] || pat.forming[0] || '일반추세');
-
-      // Attach series for chart rendering
       const bars = candles.map((b, i) => ({
         ...b,
         ZLMA20: zlma20[i],
         MID9: mid9[i],
         EMA50: ema50[i],
         EMA100: ema100[i],
-        isSniperTrigger: firstCrossUpSeries[i]
+        isSniperTrigger: Boolean(f1Series[i] && f2Series[i] && f3Series[i] && f4Series[i] && f5Series[i] && mid9CrossUpSeries[i])
       }));
 
       return {
@@ -1225,7 +1427,8 @@
           breakout: pat.breakout,
           forming: pat.forming,
           warning: pat.warning,
-          position_note: pat.position_note
+          position_note: pat.position_note,
+          patterns_5: pat.patterns_5
         },
         key_prices: keyPrices,
         risk_metrics: defenseInfo,
@@ -1235,24 +1438,12 @@
       };
     }
 
-    function formatPrice(val, currency) {
-      if (val == null || Number.isNaN(val)) return '-';
-      if (currency === 'KRW') return Math.round(val).toLocaleString('ko-KR') + '원';
-      return '$' + Number(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    }
-
-    function formatPctDiff(price, refVal) {
-      if (!price || !refVal) return '-';
-      const pct = ((price - refVal) / refVal) * 100;
-      return `${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%`;
-    }
-
     // =========================================================================
     // 6. SEARCH & DATA FETCHING
     // =========================================================================
     async function fetchSearchResults(query) {
       const q = query.trim();
-      if (!q) return universes.favorites.items;
+      if (!q) return [...universes.favorites_kr.items, ...universes.favorites_us.items];
 
       try {
         const resp = await fetch(`/api/search?q=${encodeURIComponent(q)}`);
@@ -1261,9 +1452,7 @@
         if (data && data.ok && Array.isArray(data.results) && data.results.length > 0) {
           return data.results;
         }
-      } catch (e) {
-        // fallback below
-      }
+      } catch (e) {}
 
       const qLow = q.replace(/\s+/g, '').toLowerCase();
       return LOCAL_SEARCH_FALLBACK.filter(item =>
@@ -1328,7 +1517,7 @@
     }
 
     function generatePreviewFallback(stock) {
-      const isKR = stock.currency === 'KRW' || stock.symbol.endsWith('.KS') || stock.symbol.endsWith('.KQ');
+      const isKR = isKoreanAsset(stock.symbol, stock.market, stock.currency);
       let price = isKR ? 58000 : 135.0;
       const candles = [];
       const now = new Date();
@@ -1363,8 +1552,23 @@
     }
 
     // =========================================================================
-    // 7. RENDERING UI (Engine 1, Engine 2, Dual-Switcher, Chart, Scanner)
+    // 7. RENDERING UI (Engine 1, Engine 2 + 5 Patterns SVG, Chart Lines)
     // =========================================================================
+    function getPatternMiniSVG(id, status) {
+      const stroke = status === 'BREAKOUT' ? '#34d399'
+                   : status === 'FORMING'  ? '#fbbf24'
+                   : status === 'WARNING'  ? '#f87171' : '#475569';
+      const accent = status === 'WARNING' ? '#ef4444' : '#38bdf8';
+      const svgs = {
+        TRIANGLE: `<svg viewBox="0 0 120 44" class="w-full h-11 bg-[#090e1a] rounded-md mb-1.5"><line x1="10" y1="12" x2="105" y2="12" stroke="${accent}" stroke-width="1.5" stroke-dasharray="3,2"/><line x1="10" y1="36" x2="95" y2="14" stroke="${stroke}" stroke-width="1.5"/><polyline points="12,34 28,13 44,28 62,13 76,20 92,12 108,5" fill="none" stroke="${stroke}" stroke-width="2"/><circle cx="108" cy="5" r="2.5" fill="${stroke}"/></svg>`,
+        WEDGE: `<svg viewBox="0 0 120 44" class="w-full h-11 bg-[#090e1a] rounded-md mb-1.5"><line x1="12" y1="7" x2="95" y2="25" stroke="${stroke}" stroke-width="1.5" stroke-dasharray="3,2"/><line x1="12" y1="22" x2="95" y2="31" stroke="${accent}" stroke-width="1.5"/><polyline points="15,9 30,23 48,16 64,27 80,22 92,29 108,12" fill="none" stroke="${stroke}" stroke-width="2"/><circle cx="108" cy="12" r="2.5" fill="${stroke}"/></svg>`,
+        FLAG: `<svg viewBox="0 0 120 44" class="w-full h-11 bg-[#090e1a] rounded-md mb-1.5"><line x1="36" y1="10" x2="88" y2="18" stroke="${accent}" stroke-width="1.3" stroke-dasharray="3,2"/><line x1="36" y1="22" x2="88" y2="30" stroke="${accent}" stroke-width="1.3" stroke-dasharray="3,2"/><polyline points="12,38 36,11 50,23 64,15 78,27 90,19 108,7" fill="none" stroke="${stroke}" stroke-width="2"/><circle cx="108" cy="7" r="2.5" fill="${stroke}"/></svg>`,
+        DOUBLE: `<svg viewBox="0 0 120 44" class="w-full h-11 bg-[#090e1a] rounded-md mb-1.5"><line x1="12" y1="20" x2="108" y2="20" stroke="${accent}" stroke-width="1.3" stroke-dasharray="3,2"/><polyline points="14,10 34,35 56,20 78,35 96,20 108,8" fill="none" stroke="${stroke}" stroke-width="2"/><circle cx="34" cy="35" r="2" fill="${accent}"/><circle cx="78" cy="35" r="2" fill="${accent}"/></svg>`,
+        HEAD_SHOULDER: `<svg viewBox="0 0 120 44" class="w-full h-11 bg-[#090e1a] rounded-md mb-1.5"><line x1="12" y1="18" x2="108" y2="18" stroke="${accent}" stroke-width="1.3" stroke-dasharray="3,2"/><polyline points="12,12 28,28 42,18 60,38 78,18 90,28 104,18 112,8" fill="none" stroke="${stroke}" stroke-width="2"/><circle cx="60" cy="38" r="2.3" fill="${stroke}"/></svg>`
+      };
+      return svgs[id] || '';
+    }
+
     function switchQuantEngine(mode) {
       activeEngineMode = mode;
       const p1 = document.getElementById('engine1-panel');
@@ -1401,7 +1605,7 @@
 
       if (activeEngineMode === 'SNIPER_2') {
         const s2 = currentAnalysis2;
-        titleEl.textContent = '2호 · 황금맥점 성숙도';
+        titleEl.textContent = '2호 · 정밀눌림목 성숙도';
         titleEl.className = 'text-[10px] font-bold text-orange-400 uppercase tracking-wider';
         scoreEl.textContent = s2.total_score;
         scoreEl.className = 'font-mono-num text-3xl font-black text-orange-400';
@@ -1493,7 +1697,6 @@
       const def = currentDefense;
       const last = a.last;
 
-      // Top Header Quote & Defense Badge
       document.getElementById('stockNameTitle').textContent = currentStock.name || p.name;
       document.getElementById('stockCodeText').textContent = p.displayCode;
       document.getElementById('stockMarketBadge').textContent = p.market;
@@ -1518,14 +1721,13 @@
 
       document.getElementById('lastUpdatedText').textContent = `기준일: ${last.date} · 전일종가: ${formatPrice(p.prevClose, p.currency)} · 거래량 ${def.volume.toLocaleString()}주 · ${a.bars.length}봉(2Y)`;
 
-      // Dual-Engine Switcher Badges
       document.getElementById('sw1ScoreBadge').textContent = `${a.totalScore}점 (${last.passCount}/4)`;
       document.getElementById('sw2ScoreBadge').textContent = s2.is_exact_trigger ? '★ 타점포착' : `${s2.total_score}점 (${s2.wave_stage.step}단계)`;
       document.getElementById('sw2SubText').textContent = `${s2.wave_stage.title} · 패턴: ${s2.pattern_analysis.badge}`;
 
       updateTopScoreHeader();
 
-      // Render Engine 01 Panel
+      // Render Engine 01
       const coach = buildActionCoaching(p, a);
       document.getElementById('actionCoachingCard').className = `glass-card rounded-2xl p-4 border-l-4 ${coach.cardBorder} space-y-3`;
       const actBadge = document.getElementById('actionBadge');
@@ -1622,7 +1824,7 @@
         `;
       }).join('');
 
-      // Render Engine 02 Panel (Prime Sniper 2)
+      // Render Engine 02 (정밀눌림목 + 5대 패턴 SVG + 이중 해설)
       renderPrimeSniperUI(s2);
 
       // Draw Chart
@@ -1631,12 +1833,11 @@
 
     function renderPrimeSniperUI(data) {
       if (!data || !data.is_valid) return;
-      const isKrw = data.currency === 'KRW';
-      const fmt = (v) => isKrw ? `${Number(v).toLocaleString('ko-KR')}원` : `$${Number(v).toFixed(2)}`;
+      const fmt = (v) => formatQuantPrice(v, currentStock.symbol, currentStock.market, data.currency);
 
       const trigEl = document.getElementById('ps-trigger-badge');
       if (data.is_exact_trigger) {
-        trigEl.textContent = '★ 타점포착 (첫 크로스업)';
+        trigEl.textContent = '★ 타점포착 (ALL-PASS + MID9 돌파)';
         trigEl.className = 'bg-gradient-to-r from-rose-500 to-orange-500 text-white px-3 py-1 rounded-full text-xs font-black shadow-lg shadow-rose-500/20';
       } else {
         trigEl.textContent = data.grade;
@@ -1649,6 +1850,8 @@
         patEl.className = 'bg-rose-500/15 text-rose-300 border border-rose-500/40 px-2.5 py-1 rounded-full text-xs font-bold';
       } else if ((data.pattern_analysis.breakout || []).length > 0) {
         patEl.className = 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 px-2.5 py-1 rounded-full text-xs font-bold';
+      } else if ((data.pattern_analysis.forming || []).length > 0) {
+        patEl.className = 'bg-amber-500/15 text-amber-300 border border-amber-500/40 px-2.5 py-1 rounded-full text-xs font-bold';
       } else {
         patEl.className = 'bg-sky-500/10 text-sky-300 border border-sky-500/35 px-2.5 py-1 rounded-full text-xs font-bold';
       }
@@ -1672,22 +1875,60 @@
       riskBadge.textContent = data.risk_metrics.filter_ok ? '방어 필터 통과' : data.risk_metrics.exclude_reasons.join(', ');
       riskBadge.className = `text-[10px] mt-0.5 font-bold ${data.risk_metrics.filter_ok ? 'text-emerald-400' : 'text-rose-400'}`;
 
+      // 5 Essential Chart Patterns Cards + SVG
+      const p5List = data.pattern_analysis.patterns_5 || [];
+      const activeCnt = p5List.filter(p => p.status !== 'NEUTRAL').length;
+      document.getElementById('ps-pat-active-cnt').textContent = activeCnt > 0 ? `감지된 패턴 ${activeCnt}개` : '5대 패턴 실시간 감시중';
+      document.getElementById('ps-5patterns-grid').innerHTML = p5List.map(p => {
+        let borderCls = 'border-slate-800 bg-slate-900/75';
+        let badgeCls = 'bg-slate-800 text-slate-400';
+        let subCls = 'text-slate-300';
+        let barCls = 'bg-slate-600';
+        if (p.status === 'BREAKOUT') {
+          borderCls = 'border-emerald-500/55 bg-emerald-950/25'; badgeCls = 'bg-emerald-500/20 text-emerald-300'; subCls = 'text-emerald-300'; barCls = 'bg-emerald-500';
+        } else if (p.status === 'FORMING') {
+          borderCls = 'border-amber-500/55 bg-amber-950/20'; badgeCls = 'bg-amber-500/20 text-amber-300'; subCls = 'text-amber-300'; barCls = 'bg-amber-500';
+        } else if (p.status === 'WARNING') {
+          borderCls = 'border-rose-500/55 bg-rose-950/25'; badgeCls = 'bg-rose-500/20 text-rose-300'; subCls = 'text-rose-300'; barCls = 'bg-rose-500';
+        }
+        return `
+          <div class="rounded-xl p-2.5 border ${borderCls} flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-center gap-1 mb-1">
+                <span class="text-xs font-black text-white">${p.name}</span>
+                <span class="text-[10px] font-black px-1.5 py-0.5 rounded ${badgeCls}">${p.status_label}</span>
+              </div>
+              <div class="text-[11px] font-bold ${subCls} mb-1.5">${p.subtype}</div>
+              ${getPatternMiniSVG(p.id, p.status)}
+              <div class="w-full h-1 bg-slate-950 rounded-full overflow-hidden mb-1.5">
+                <div class="${barCls} h-full" style="width:${p.progress || 20}%"></div>
+              </div>
+              <div class="text-[11px] text-slate-300 leading-snug">${p.desc}</div>
+            </div>
+            ${p.key_level && p.key_level !== '-' ? `<div class="text-[10px] font-bold text-sky-400 mt-1.5 pt-1 border-t border-slate-800/80">기준선: ${p.key_level}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+
       document.getElementById('ps-score-summary').textContent = `위치 성숙도 ${data.total_score} / 100점 (${data.passed_cnt}/5 통과)`;
       document.getElementById('ps-formula-list').innerHTML = (data.sub_formulas || []).map(f => `
-        <div class="rounded-xl p-3 border ${f.passed ? 'bg-emerald-950/25 border-emerald-500/45' : 'bg-slate-900/80 border-slate-800'}">
-          <div class="flex justify-between items-center gap-1 mb-1">
-            <span class="text-xs font-black text-white">${f.name}</span>
+        <div class="rounded-xl p-3.5 border ${f.passed ? 'bg-emerald-950/25 border-emerald-500/45' : 'bg-slate-900/80 border-slate-800'}">
+          <div class="flex justify-between items-center gap-1 mb-1.5">
+            <span class="text-xs sm:text-sm font-black text-white">${f.name}</span>
             <span class="text-[10px] font-black px-2 py-0.5 rounded ${f.passed ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300'}">
-              ${f.passed ? 'O · PASS' : 'X · WAIT'} (${f.score}/${f.max})
+              ${f.passed ? 'O · PASS' : 'X · WAIT'} (${f.score}/${f.max}점)
             </span>
           </div>
-          <div class="text-[11px] text-slate-400">${f.detail}</div>
+          <div class="text-[11px] text-slate-400 mb-2 leading-relaxed">${f.guide || ''}</div>
+          <div class="text-xs font-semibold ${f.passed ? 'text-emerald-200' : 'text-slate-200'} bg-slate-950/85 border border-slate-800/80 rounded-lg p-2.5 leading-relaxed">
+            ↳ 판독 해설: ${f.detail}
+          </div>
         </div>
       `).join('');
     }
 
     // =========================================================================
-    // 8. 3-PANE INTERACTIVE CANVAS CHART (Dynamic Overlays for Engine 1 & 2)
+    // 8. 3-PANE INTERACTIVE CANVAS CHART (Includes Pattern Trendline Overlays)
     // =========================================================================
     let chartBarsCache = [];
     let hoverIdx = -1;
@@ -1697,20 +1938,21 @@
       const isSniper = activeEngineMode === 'SNIPER_2';
       const sourceBars = isSniper ? currentAnalysis2.bars : currentAnalysis1.bars;
       const visibleCount = Math.min(sourceBars.length, window.innerWidth < 640 ? 90 : 140);
+      const viewStartIdx = sourceBars.length - visibleCount;
       const bars = sourceBars.slice(-visibleCount);
       chartBarsCache = bars;
 
-      // Update Legend & Title
       const titleEl = document.getElementById('chartTitleText');
       const legendEl = document.getElementById('chartLegendContainer');
       if (isSniper) {
-        titleEl.textContent = '📈 3단 입체 퀀트 차트 [2호 황금맥점 기준선 모드]';
+        titleEl.textContent = '📈 3단 입체 퀀트 차트 [2호 정밀눌림목 + 5대 패턴 작도 모드]';
         legendEl.innerHTML = `
-          <span class="text-amber-400">● ZLMA(20 맥점선)</span>
+          <span class="text-amber-400">● ZLMA(20 생명선)</span>
           <span class="text-cyan-400">● MID9(중심선)</span>
           <span class="text-purple-400">● EMA(50일선)</span>
           <span class="text-rose-400">┄ EMA(100일선)</span>
-          <span class="text-orange-400">★ 맥점 크로스업</span>
+          <span class="text-emerald-400">╌ 패턴 추세·넥라인</span>
+          <span class="text-orange-400">★ 눌림돌파</span>
         `;
       } else {
         titleEl.textContent = '📈 3단 입체 퀀트 차트 [1호 천하무적 4대장 기준선 모드]';
@@ -1742,8 +1984,7 @@
       const p3Top = p2Top + p2H + 10, p3H = 78;
 
       let minP = Infinity, maxP = -Infinity;
-      bars.forEach((b, idx) => {
-        const b1 = currentAnalysis1.bars[currentAnalysis1.bars.length - visibleCount + idx];
+      bars.forEach(b => {
         const vals = isSniper
           ? [b.low, b.high, b.ZLMA20, b.MID9, b.EMA50, b.EMA100]
           : [b.low, b.high, b.BB_Up, b.BB_Down, b.TEWMA, b.HMA, b.MA50];
@@ -1821,6 +2062,32 @@
         drawLine(b => b.EMA50, '#a855f7', 1.4);
         drawLine(b => b.ZLMA20, '#facc15', 1.9);
         drawLine(b => b.MID9, '#22d3ee', 1.4);
+
+        // Draw detected 5-pattern trendlines & necklines directly on chart
+        const p5List = (currentAnalysis2.pattern_analysis && currentAnalysis2.pattern_analysis.patterns_5) || [];
+        ctx.save();
+        p5List.forEach(pat => {
+          (pat.lines || []).forEach(ln => {
+            const localX1 = Math.max(0, ln.x1 - viewStartIdx);
+            const localX2 = Math.max(0, Math.min(bars.length - 1, ln.x2 - viewStartIdx));
+            if (localX2 <= localX1) return;
+            const x1 = xCenter(localX1), y1 = yPrice(ln.y1);
+            const x2 = xCenter(localX2), y2 = yPrice(ln.y2);
+            ctx.beginPath();
+            ctx.strokeStyle = ln.color || '#38bdf8';
+            ctx.lineWidth = 1.7;
+            ctx.setLineDash([5, 4]);
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+
+            ctx.setLineDash([]);
+            ctx.fillStyle = ln.color || '#38bdf8';
+            ctx.font = 'bold 10px Noto Sans KR, sans-serif';
+            ctx.fillText(ln.label || pat.name, Math.max(padL + 2, x2 - 58), Math.max(p1Top + 12, y2 - 5));
+          });
+        });
+        ctx.restore();
       }
 
       const candleW = Math.max(2, Math.min(8, xStep * 0.65));
@@ -1897,7 +2164,7 @@
         ctx.restore();
 
         document.getElementById('hudDate').textContent = isSniper
-          ? `${hb.date} ${hb.isSniperTrigger ? '(★맥점돌파)' : ''}`
+          ? `${hb.date} ${hb.isSniperTrigger ? '(★정밀눌림돌파)' : ''}`
           : `${hb.date} (${hb1.passCount}/4대장)`;
         document.getElementById('hudOhlc').textContent = `시:${hb.open.toLocaleString()} 고:${hb.high.toLocaleString()} 저:${hb.low.toLocaleString()} 종:${hb.close.toLocaleString()}`;
         document.getElementById('hudIndicators').textContent = isSniper
@@ -1920,12 +2187,12 @@
     }
 
     // =========================================================================
-    // 9. WATCHLIST & PRESET UNIVERSE SCANNER (Parallel Batch + Editable)
+    // 9. WATCHLIST & [OPTION 2] MARKET-SPLIT SCANNER (KR vs US)
     // =========================================================================
     function renderWatchlistBar() {
       const bar = document.getElementById('watchlistBar');
-      const favList = universes.favorites.items;
-      bar.innerHTML = favList.map(item => {
+      const allFavs = [...universes.favorites_kr.items, ...universes.favorites_us.items];
+      bar.innerHTML = allFavs.map(item => {
         const active = item.symbol === currentStock.symbol;
         return `
           <button type="button" data-sym="${item.symbol}"
@@ -1939,30 +2206,72 @@
 
       bar.querySelectorAll('.watch-pill').forEach(btn => {
         btn.addEventListener('click', () => {
-          const found = favList.find(f => f.symbol === btn.dataset.sym);
+          const found = allFavs.find(f => f.symbol === btn.dataset.sym);
           if (found) loadStock(found, currentRange);
         });
       });
 
-      const isFav = favList.some(f => f.symbol === currentStock.symbol);
+      const isFav = allFavs.some(f => f.symbol === currentStock.symbol);
       document.getElementById('favStarIcon').textContent = isFav ? '★' : '☆';
+    }
+
+    function switchScannerMarket(mkt) {
+      scannerMarket = mkt;
+      const btnKR = document.getElementById('btnMarketKR');
+      const btnUS = document.getElementById('btnMarketUS');
+      const ruleLbl = document.getElementById('defenseFilterRuleLabel');
+      const groupTitle = document.getElementById('presetGroupTitle');
+
+      if (mkt === 'KR') {
+        btnKR.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-black bg-blue-500/20 text-blue-300 border border-blue-400/60 transition-all';
+        btnUS.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-black text-slate-400 hover:text-slate-200 border border-transparent transition-all';
+        ruleLbl.textContent = '국내 방어필터: 1,000원↑ · 20만주↑ · 거래대금 20억↑ · 시가갭 10%↓ · 윗꼬리 50%↓ · 관리/환기/투자경고/투자위험/스팩/우선주 제외 (투자주의 허용)';
+        groupTitle.textContent = '📂 국내 스캔 대상 선택 (전종목 자동필터 + 기존 8개 세트)';
+        if (!activeUniverseKey.startsWith('auto_kr') && (!universes[activeUniverseKey] || universes[activeUniverseKey].marketGroup !== 'KR')) {
+          activeUniverseKey = 'auto_kr';
+        }
+      } else {
+        btnUS.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/60 transition-all';
+        btnKR.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-black text-slate-400 hover:text-slate-200 border border-transparent transition-all';
+        ruleLbl.textContent = '미국 방어필터: $10 초과 · 20만주↑ · 거래대금 $500만↑ · 시가갭 10%↓ · 윗꼬리 50%↓ · 워런트/유닛/권리증/우선주 제외';
+        groupTitle.textContent = '📂 미국 스캔 대상 선택 (전종목 핵심주 자동필터 + 기존 세트)';
+        if (!activeUniverseKey.startsWith('auto_us') && (!universes[activeUniverseKey] || universes[activeUniverseKey].marketGroup !== 'US')) {
+          activeUniverseKey = 'auto_us';
+        }
+      }
+      renderScannerUniverseUI();
     }
 
     function renderScannerUniverseUI() {
       const presetBar = document.getElementById('universePresetBar');
-      presetBar.innerHTML = Object.keys(universes).map(key => {
-        const u = universes[key];
-        const active = key === activeUniverseKey;
-        return `
-          <button type="button" data-ukey="${key}"
-            class="univ-pill px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-all ${
-              active ? 'bg-amber-500/20 text-amber-300 border-amber-400' : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-slate-500'
-            }">
-            ${u.label} (${u.items.length})
-          </button>
-        `;
-      }).join('');
+      const autoPill = scannerMarket === 'KR'
+        ? { key: 'auto_kr', label: '🌐 국내 전종목 자동필터 (실시간 추출)' }
+        : { key: 'auto_us', label: '🌐 미국 유동성 주도주 자동필터 (실시간 추출)' };
 
+      const marketKeys = Object.keys(universes).filter(k => universes[k].marketGroup === scannerMarket);
+
+      const pillsHtml = [
+        `<button type="button" data-ukey="${autoPill.key}"
+          class="univ-pill px-2.5 py-1.5 rounded-lg text-xs font-black border transition-all ${
+            activeUniverseKey === autoPill.key ? 'bg-gradient-to-r from-amber-500/25 to-orange-500/25 text-amber-300 border-amber-400' : 'bg-slate-900 text-amber-200/85 border-slate-700 hover:border-amber-500/50'
+          }">
+          ${autoPill.label}
+        </button>`,
+        ...marketKeys.map(key => {
+          const u = universes[key];
+          const active = key === activeUniverseKey;
+          return `
+            <button type="button" data-ukey="${key}"
+              class="univ-pill px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-all ${
+                active ? 'bg-amber-500/20 text-amber-300 border-amber-400' : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-slate-500'
+              }">
+              ${u.label} (${u.items.length})
+            </button>
+          `;
+        })
+      ].join('');
+
+      presetBar.innerHTML = pillsHtml;
       presetBar.querySelectorAll('.univ-pill').forEach(btn => {
         btn.addEventListener('click', () => {
           activeUniverseKey = btn.dataset.ukey;
@@ -1970,44 +2279,98 @@
         });
       });
 
-      const currentU = universes[activeUniverseKey];
-      document.getElementById('activeBasketLabel').textContent = `${currentU.label} — 총 ${currentU.items.length}종목 대기 중`;
+      const editBtns = document.getElementById('basketEditBtns');
       const chipsBox = document.getElementById('activeBasketChips');
-      chipsBox.innerHTML = currentU.items.map((st, idx) => `
-        <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-200">
-          <span class="font-bold">${st.name}</span>
-          <button type="button" data-rm-idx="${idx}" class="rm-basket-item text-slate-400 hover:text-rose-400 font-black px-0.5">×</button>
-        </span>
-      `).join('');
+      const labelEl = document.getElementById('activeBasketLabel');
+      const hintEl = document.getElementById('basketHintText');
 
-      chipsBox.querySelectorAll('.rm-basket-item').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const idx = Number(btn.dataset.rmIdx);
-          if (universes[activeUniverseKey].items.length > 1) {
-            universes[activeUniverseKey].items.splice(idx, 1);
-            localStorage.setItem('kus_universes_v4', JSON.stringify(universes));
-            renderScannerUniverseUI();
-            if (activeUniverseKey === 'favorites') renderWatchlistBar();
-          }
+      if (activeUniverseKey === 'auto_kr' || activeUniverseKey === 'auto_us') {
+        editBtns.classList.add('hidden');
+        hintEl.textContent = '1차 시세필터 통과주 자동 추출 후 2단계 정밀 분석';
+        if (activeUniverseKey === 'auto_kr') {
+          labelEl.textContent = '🌐 [국내 전종목 자동필터] 1차 시세필터 통과 종목을 실시간 추출해 정밀 판독합니다';
+          chipsBox.innerHTML = `<span class="text-xs text-slate-300">적용 조건: 현재가 1,000원↑ · 거래량 20만주↑ · 거래대금 20억↑ · 시가갭 10%↓ · 윗꼬리 50%↓ · 관리/환기/투자경고/투자위험/스팩/우선주 자동 제외 (투자주의 허용)</span>`;
+        } else {
+          labelEl.textContent = '🌐 [미국 유동성 주도주 자동필터] 1차 시세필터 통과 종목을 실시간 추출해 정밀 판독합니다';
+          chipsBox.innerHTML = `<span class="text-xs text-slate-300">적용 조건: 현재가 $10 초과 · 거래량 20만주↑ · 거래대금 $500만↑ · 시가갭 10%↓ · 윗꼬리 50%↓ · 워런트/유닛/권리증/우선주 자동 제외</span>`;
+        }
+      } else {
+        editBtns.classList.remove('hidden');
+        hintEl.textContent = '× 클릭 시 바구니에서 제외';
+        const currentU = universes[activeUniverseKey];
+        labelEl.textContent = `${currentU.label} — 총 ${currentU.items.length}종목 대기 중`;
+        chipsBox.innerHTML = currentU.items.map((st, idx) => `
+          <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-200">
+            <span class="font-bold">${st.name}</span>
+            <button type="button" data-rm-idx="${idx}" class="rm-basket-item text-slate-400 hover:text-rose-400 font-black px-0.5">×</button>
+          </span>
+        `).join('');
+
+        chipsBox.querySelectorAll('.rm-basket-item').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.rmIdx);
+            if (universes[activeUniverseKey].items.length > 1) {
+              universes[activeUniverseKey].items.splice(idx, 1);
+              localStorage.setItem('kus_universes_v45', JSON.stringify(universes));
+              renderScannerUniverseUI();
+              if (activeUniverseKey.startsWith('favorites')) renderWatchlistBar();
+            }
+          });
         });
-      });
+      }
+    }
+
+    async function fetchAutoUniverseList(market, includeETF) {
+      try {
+        const resp = await fetch(`/api/scan_universe?market=${encodeURIComponent(market)}&includeETF=${includeETF ? '1' : '0'}`);
+        if (!resp.ok) throw new Error('scan_universe HTTP ' + resp.status);
+        const data = await resp.json();
+        if (data && data.ok && Array.isArray(data.items) && data.items.length > 0) {
+          return data;
+        }
+      } catch (e) {}
+
+      // Local fallback
+      const fallbackItems = market === 'KR'
+        ? [...universes.kospi10.items, ...universes.kosdaq10.items, ...universes.theme_semi.items, ...universes.theme_defense.items, ...universes.theme_power.items]
+            .filter((v, i, arr) => arr.findIndex(x => x.symbol === v.symbol) === i)
+        : [...universes.theme_us.items];
+      return { ok: true, market, source: 'LOCAL_FALLBACK', scannedRaw: fallbackItems.length, passedCount: fallbackItems.length, items: fallbackItems };
     }
 
     async function runLiveScanner() {
       const box = document.getElementById('scannerProgressBox');
+      const stageTitle = document.getElementById('scannerStageTitle');
       const progText = document.getElementById('scannerProgressText');
       const container = document.getElementById('scannerResultsContainer');
+      const summaryBanner = document.getElementById('scannerSummaryBanner');
+      const summaryText = document.getElementById('scannerSummaryText');
       const useDefense = document.getElementById('chkDefenseFilter').checked;
+      const includeETF = document.getElementById('chkIncludeETF').checked;
 
       box.classList.remove('hidden');
+      summaryBanner.classList.add('hidden');
       container.innerHTML = '';
 
-      const targetList = [...universes[activeUniverseKey].items];
+      let targetList = [];
+      let stage1Info = '';
+
+      if (activeUniverseKey === 'auto_kr' || activeUniverseKey === 'auto_us') {
+        stageTitle.textContent = `1단계: ${scannerMarket === 'KR' ? '국내 전종목(코스피·코스닥)' : '미국 유동성 주도주'} 시세 필터링 중...`;
+        progText.textContent = '거래대금·유동성·경보종목 제외 필터 적용 중...';
+        const autoRes = await fetchAutoUniverseList(scannerMarket, includeETF);
+        targetList = autoRes.items;
+        stage1Info = `1차 시세필터 통과 ${targetList.length}종목 → `;
+      } else {
+        targetList = [...universes[activeUniverseKey].items];
+        stage1Info = `선택 바구니 ${targetList.length}종목 → `;
+      }
+
+      stageTitle.textContent = `2단계: 2년치(2y) 일봉 데이터 병렬 수신 및 [${scanEngineMode === 'e1' ? '1호 천하무적 4대장' : (scanEngineMode === 'e2' ? '2호 정밀눌림목' : '1·2호 동시 교차')}] 정밀 판독 중...`;
       const results = [];
       let completed = 0;
 
-      // Parallel batch fetch (4 at a time for fast mobile scanning)
-      const batchSize = 4;
+      const batchSize = 5;
       for (let i = 0; i < targetList.length; i += batchSize) {
         const batch = targetList.slice(i, i + batchSize);
         const batchPromises = batch.map(async (st) => {
@@ -2037,7 +2400,6 @@
           if (score70On && a2.total_score < 70) return false;
           if (trigOnlyOn && !a2.is_exact_trigger) return false;
         } else {
-          // both: 1호와 2호 모두 70점 이상 또는 돌파 신호 교차 충족
           if (score70On && (!(a1.last.c1 && a1.totalScore >= 70) || a2.total_score < 70)) return false;
           if (trigOnlyOn && !(a1.last.passCount >= 3 || a2.is_exact_trigger)) return false;
         }
@@ -2048,8 +2410,11 @@
         return scoreY - scoreX;
       });
 
+      summaryBanner.classList.remove('hidden');
+      summaryText.textContent = `${stage1Info}2차 정밀분석 완료 → 조건 부합 ${filtered.length}종목 포착`;
+
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="glass-card rounded-xl p-5 text-center text-xs text-slate-400">선택한 필터 조건에 부합하는 종목이 없습니다. [70점 이상 진입가능만] 필터를 해제하면 전체 종목의 순위를 확인할 수 있습니다.</div>`;
+        container.innerHTML = `<div class="glass-card rounded-xl p-5 text-center text-xs text-slate-400 leading-relaxed">현재 조건(70점 이상 또는 당일 돌파 포착)을 모두 만족한 종목이 없습니다.<br/>상단의 <strong>[70점 이상 진입가능만]</strong> 또는 <strong>[★ 당일 돌파/맥점 포착만]</strong> 버튼을 해제하고 다시 스캔하면 유망 후보 종목 순위를 모두 확인할 수 있습니다.</div>`;
         return;
       }
 
@@ -2060,6 +2425,9 @@
         const b2 = a2.is_exact_trigger
           ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-black bg-rose-500 text-white">2호 ★타점포착</span>`
           : `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${a2.total_score >= 70 ? 'bg-orange-500/20 text-orange-300' : 'bg-slate-800 text-slate-400'}">2호 ${a2.total_score}점 (${a2.wave_stage.step}단계)</span>`;
+        const bPat = a2.pattern_analysis.badge !== '일반추세'
+          ? `<span class="px-1.5 py-0.5 rounded text-[10px] bg-sky-500/15 text-sky-300">${a2.pattern_analysis.badge}</span>`
+          : '';
         const bDef = defense.filter_ok
           ? `<span class="px-1.5 py-0.5 rounded text-[10px] bg-emerald-500/15 text-emerald-300">방어필터✓</span>`
           : `<span class="px-1.5 py-0.5 rounded text-[10px] bg-rose-500/15 text-rose-300">${defense.exclude_reasons[0]}</span>`;
@@ -2070,8 +2438,9 @@
               <div class="flex items-center gap-1.5">
                 <span class="font-black text-sm text-white truncate">${stock.name}</span>
                 <span class="font-mono-num text-[11px] text-slate-400">${data.displayCode}</span>
+                <span class="text-[10px] px-1.5 py-0.2 rounded bg-slate-800 text-slate-300">${stock.market || data.market}</span>
               </div>
-              <div class="flex items-center gap-1 mt-1.5 flex-wrap">${b1}${b2}${bDef}</div>
+              <div class="flex items-center gap-1 mt-1.5 flex-wrap">${b1}${b2}${bPat}${bDef}</div>
             </div>
             <div class="text-right shrink-0">
               <div class="font-mono-num text-sm font-black text-white">${formatPrice(data.price, data.currency)}</div>
@@ -2121,7 +2490,7 @@
         btn.addEventListener('click', () => {
           const i = Number(btn.dataset.idx);
           customModules[i].enabled = !customModules[i].enabled;
-          localStorage.setItem('kus_modules_v4', JSON.stringify(customModules));
+          localStorage.setItem('kus_modules_v45', JSON.stringify(customModules));
           renderModulesRegistry();
         });
       });
@@ -2233,14 +2602,16 @@
 
       // Watchlist Toggle
       document.getElementById('favToggleBtn').addEventListener('click', () => {
-        const favList = universes.favorites.items;
+        const isKR = isKoreanAsset(currentStock.symbol, currentStock.market, currentStock.currency);
+        const favKey = isKR ? 'favorites_kr' : 'favorites_us';
+        const favList = universes[favKey].items;
         const idx = favList.findIndex(f => f.symbol === currentStock.symbol);
         if (idx >= 0) {
           if (favList.length > 1) favList.splice(idx, 1);
         } else {
           favList.unshift(currentStock);
         }
-        localStorage.setItem('kus_universes_v4', JSON.stringify(universes));
+        localStorage.setItem('kus_universes_v45', JSON.stringify(universes));
         renderWatchlistBar();
         renderScannerUniverseUI();
       });
@@ -2261,6 +2632,10 @@
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
+      // Scanner Market Split Tabs (KR vs US)
+      document.getElementById('btnMarketKR').addEventListener('click', () => switchScannerMarket('KR'));
+      document.getElementById('btnMarketUS').addEventListener('click', () => switchScannerMarket('US'));
+
       // Scanner Engine Mode Buttons
       document.querySelectorAll('.scan-eng-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2272,22 +2647,23 @@
         });
       });
 
-      // Add Current Stock to Active Scanner Basket
       document.getElementById('addCurrentToBasketBtn').addEventListener('click', () => {
+        if (!universes[activeUniverseKey]) return;
         const list = universes[activeUniverseKey].items;
         if (!list.some(x => x.symbol === currentStock.symbol)) {
           list.unshift({ ...currentStock });
-          localStorage.setItem('kus_universes_v4', JSON.stringify(universes));
+          localStorage.setItem('kus_universes_v45', JSON.stringify(universes));
           renderScannerUniverseUI();
-          if (activeUniverseKey === 'favorites') renderWatchlistBar();
+          if (activeUniverseKey.startsWith('favorites')) renderWatchlistBar();
         }
       });
 
       document.getElementById('resetBasketBtn').addEventListener('click', () => {
+        if (!DEFAULT_UNIVERSES[activeUniverseKey]) return;
         universes[activeUniverseKey] = JSON.parse(JSON.stringify(DEFAULT_UNIVERSES[activeUniverseKey]));
-        localStorage.setItem('kus_universes_v4', JSON.stringify(universes));
+        localStorage.setItem('kus_universes_v45', JSON.stringify(universes));
         renderScannerUniverseUI();
-        if (activeUniverseKey === 'favorites') renderWatchlistBar();
+        if (activeUniverseKey.startsWith('favorites')) renderWatchlistBar();
       });
 
       document.querySelectorAll('.scan-chip').forEach(chip => {
@@ -2321,7 +2697,7 @@
           enabled: true,
           core: false
         });
-        localStorage.setItem('kus_modules_v4', JSON.stringify(customModules));
+        localStorage.setItem('kus_modules_v45', JSON.stringify(customModules));
         document.getElementById('newSlotName').value = '';
         document.getElementById('newSlotFormula').value = '';
         renderModulesRegistry();
@@ -2340,7 +2716,7 @@
       });
 
       renderWatchlistBar();
-      renderScannerUniverseUI();
+      switchScannerMarket('KR');
       renderModulesRegistry();
       loadStock(currentStock, currentRange);
     });
