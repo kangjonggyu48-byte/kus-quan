@@ -1,7 +1,7 @@
 // Vercel Serverless Function: /api/scan_universe
-// 1단계 전종목 시세 자동 필터링 API (v4.5)
-// - 국내(KR): 현재가 1,000원 이상 · 일거래량 20만주 이상 · 일거래대금 20억원 이상 · 관리/환기/투자경고/투자위험/스팩/우선주 자동 제외 (투자주의 허용)
-// - 미국(US): 현재가 $10 초과 · 일거래량 20만주 이상 · 일거래대금 $500만 이상 · 워런트/유닛/권리증/우선주 자동 제외
+// 1단계 전종목 시세 자동 필터링 API (v4.6 — ETF 상시 포함 · 방어필터 탈락주 자동 제외)
+// - 국내(KR): 현재가 1,000원 이상 · 일거래량 20만주 이상 · 일거래대금 20억원 이상 · ETF 상시 포함 · 관리/환기/투자경고/투자위험/스팩/우선주 자동 제외 (투자주의 허용)
+// - 미국(US): 현재가 $10 초과 · 일거래량 20만주 이상 · 일거래대금 $500만 이상 · ETF 상시 포함 · 워런트/유닛/권리증/우선주 자동 제외
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 
@@ -52,12 +52,12 @@ const KR_LIQUID_FALLBACK = [
   { symbol: '058470.KQ', displayCode: '058470', name: '리노공업', market: 'KOSDAQ', currency: 'KRW' },
   { symbol: '403870.KQ', displayCode: '403870', name: 'HPSP', market: 'KOSDAQ', currency: 'KRW' },
   { symbol: '036930.KQ', displayCode: '036930', name: '주성엔지니어링', market: 'KOSDAQ', currency: 'KRW' },
-  { symbol: '089030.KQ', displayCode: '089030', name: '테크윙', market: 'KOSDAQ', currency: 'KRW' },
-  { symbol: '240810.KQ', displayCode: '240810', name: '원익IPS', market: 'KOSDAQ', currency: 'KRW' },
-  { symbol: '083650.KQ', displayCode: '083650', name: '비에이치아이', market: 'KOSDAQ', currency: 'KRW' },
-  { symbol: '214150.KQ', displayCode: '214150', name: '클래시스', market: 'KOSDAQ', currency: 'KRW' },
-  { symbol: '214450.KQ', displayCode: '214450', name: '파마리서치', market: 'KOSDAQ', currency: 'KRW' },
-  { symbol: '328130.KQ', displayCode: '328130', name: '루닛', market: 'KOSDAQ', currency: 'KRW' }
+  { symbol: '122630.KS', displayCode: '122630', name: 'KODEX 레버리지', market: 'KRX ETF', currency: 'KRW' },
+  { symbol: '233740.KS', displayCode: '233740', name: 'KODEX 코스닥150레버리지', market: 'KRX ETF', currency: 'KRW' },
+  { symbol: '133690.KS', displayCode: '133690', name: 'TIGER 미국나스닥100', market: 'KRX ETF', currency: 'KRW' },
+  { symbol: '449450.KS', displayCode: '449450', name: 'PLUS K방산', market: 'KRX ETF', currency: 'KRW' },
+  { symbol: '494670.KS', displayCode: '494670', name: 'TIGER 조선TOP10', market: 'KRX ETF', currency: 'KRW' },
+  { symbol: '487240.KS', displayCode: '487240', name: 'KODEX AI전력핵심설비', market: 'KRX ETF', currency: 'KRW' }
 ];
 
 const US_LIQUID_FALLBACK = [
@@ -100,18 +100,18 @@ const US_LIQUID_FALLBACK = [
   { symbol: 'COST', displayCode: 'COST', name: '코스트코', market: 'NASDAQ', currency: 'USD' },
   { symbol: 'APP', displayCode: 'APP', name: '앱러빈 (AppLovin)', market: 'NASDAQ', currency: 'USD' },
   { symbol: 'RDDT', displayCode: 'RDDT', name: '레딧 (Reddit)', market: 'NYSE', currency: 'USD' },
-  { symbol: 'SOXL', displayCode: 'SOXL', name: 'SOXL (반도체 3X)', market: 'NYSE ARCA', currency: 'USD', isETF: true },
-  { symbol: 'KORU', displayCode: 'KORU', name: 'KORU (한국 3X)', market: 'NYSE ARCA', currency: 'USD', isETF: true },
-  { symbol: 'TQQQ', displayCode: 'TQQQ', name: 'TQQQ (나스닥 3X)', market: 'NASDAQ', currency: 'USD', isETF: true },
-  { symbol: 'QQQ', displayCode: 'QQQ', name: 'QQQ (나스닥100 ETF)', market: 'NASDAQ', currency: 'USD', isETF: true },
-  { symbol: 'SPY', displayCode: 'SPY', name: 'SPY (S&P500 ETF)', market: 'NYSE ARCA', currency: 'USD', isETF: true }
+  { symbol: 'SOXL', displayCode: 'SOXL', name: 'SOXL (반도체 3X)', market: 'NYSE ARCA', currency: 'USD' },
+  { symbol: 'KORU', displayCode: 'KORU', name: 'KORU (한국 3X)', market: 'NYSE ARCA', currency: 'USD' },
+  { symbol: 'TQQQ', displayCode: 'TQQQ', name: 'TQQQ (나스닥 3X)', market: 'NASDAQ', currency: 'USD' },
+  { symbol: 'QQQ', displayCode: 'QQQ', name: 'QQQ (나스닥100 ETF)', market: 'NASDAQ', currency: 'USD' },
+  { symbol: 'SPY', displayCode: 'SPY', name: 'SPY (S&P500 ETF)', market: 'NYSE ARCA', currency: 'USD' }
 ];
 
 function isKoreaETFName(name) {
-  return /^(TIGER|KODEX|ACE|SOL|PLUS|RISE|KIWOOM|HANARO|TIMEFOLIO|KOSEF|KBSTAR|ARIRANG|BNK|WOORI|FOCUS|TREX|SMART|KTOP|1Q|WON|UNICORN|HERO|VITA| KoAct|KOACT)/i.test(name.trim());
+  return /^(TIGER|KODEX|ACE|SOL|PLUS|RISE|KIWOOM|HANARO|TIMEFOLIO|KOSEF|KBSTAR|ARIRANG|BNK|WOORI|FOCUS|TREX|SMART|KTOP|1Q|WON|UNICORN|HERO|VITA|KOACT)/i.test(name.trim());
 }
 
-function isKoreaExcludedStock(code, name, rowHtml, includeETF) {
+function isKoreaExcludedStock(code, name, rowHtml) {
   // 1. 위험 딱지 제외: 관리종목, 환기종목, 투자경고, 투자위험, 거래정지, 정리매매 (단, 투자주의는 허용!)
   if (/(관리종목|환기종목|투자주의환기|투자경고|투자위험|정리매매|거래정지)/.test(rowHtml)) {
     return true;
@@ -120,16 +120,12 @@ function isKoreaExcludedStock(code, name, rowHtml, includeETF) {
   if (name.includes('스팩') || /제\d+호/.test(name)) {
     return true;
   }
-  // 3. ETN / 리츠 / 인프라펀드 제외
+  // 3. ETN / 리츠 / 인프라펀드 제외 (ETF는 상시 포함!)
   if (/(ETN|리츠|인프라|맥쿼리인프라)/.test(name)) {
     return true;
   }
-  // 4. ETF 포함 여부
-  const isETF = isKoreaETFName(name) || code.startsWith('4') && isKoreaETFName(name);
-  if (isETF && !includeETF) {
-    return true;
-  }
-  // 5. 우선주 제외 (ETF가 아닌 일반 주식 중 끝자리가 0이 아니거나 '우', '우B', '(전환)' 포함)
+  // 4. 우선주 제외 (ETF가 아닌 일반 주식 중 끝자리가 0이 아니거나 '우', '우B', '(전환)' 포함)
+  const isETF = isKoreaETFName(name);
   if (!isETF) {
     if (/(우|우B|우C|\(전환\))$/.test(name)) return true;
     if (/^\d{6}$/.test(code) && !code.endsWith('0')) return true;
@@ -137,7 +133,7 @@ function isKoreaExcludedStock(code, name, rowHtml, includeETF) {
   return false;
 }
 
-async function fetchNaverQuantPage(sosok, includeETF) {
+async function fetchNaverQuantPage(sosok) {
   const url = `https://finance.naver.com/sise/sise_quant.naver?sosok=${sosok}`;
   const resp = await fetch(url, {
     headers: { 'User-Agent': UA, 'Referer': 'https://finance.naver.com/' }
@@ -159,12 +155,11 @@ async function fetchNaverQuantPage(sosok, includeETF) {
     const code = linkMatch[1].trim();
     const name = linkMatch[2].trim();
 
-    if (isKoreaExcludedStock(code, name, tr, includeETF)) continue;
+    if (isKoreaExcludedStock(code, name, tr)) continue;
 
     const numMatches = [...tr.matchAll(/<td class="number">([\s\S]*?)<\/td>/gi)].map(m =>
       m[1].replace(/<[^>]+>/g, '').replace(/,/g, '').replace(/%/g, '').trim()
     );
-    // sise_quant columns: [0]현재가, [1]전일비, [2]등락률, [3]거래량, [4]거래대금(백만)
     if (numMatches.length < 5) continue;
     const price = Number(numMatches[0]);
     const changePct = Number(numMatches[2]);
@@ -191,10 +186,9 @@ async function fetchNaverQuantPage(sosok, includeETF) {
   return { passed, rawCount };
 }
 
-async function fetchUSAutoUniverse(includeETF) {
+async function fetchUSAutoUniverse() {
   const candidates = new Map();
   for (const item of US_LIQUID_FALLBACK) {
-    if (!includeETF && item.isETF) continue;
     candidates.set(item.symbol, { ...item, tradingValueUsd: 999999999 });
   }
 
@@ -208,7 +202,6 @@ async function fetchUSAutoUniverse(includeETF) {
         if (!q || !q.symbol) continue;
         const sym = String(q.symbol).trim().toUpperCase();
         if (/^[A-Z]{4}[WUR]$/.test(sym) || /(-WT|\.WS|-UN|-RT|-P|\.PR)$/.test(sym)) continue;
-        if (!includeETF && q.quoteType === 'ETF') continue;
         const price = Number(q.regularMarketPrice || 0);
         const vol = Number(q.regularMarketVolume || 0);
         const dollarVol = price * vol;
@@ -218,7 +211,7 @@ async function fetchUSAutoUniverse(includeETF) {
             symbol: sym,
             displayCode: sym,
             name: q.shortName || q.longName || sym,
-            market: q.fullExchangeName || q.exchange || 'US',
+            market: q.quoteType === 'ETF' ? 'US ETF' : (q.fullExchangeName || q.exchange || 'US'),
             currency: 'USD',
             tradingValueUsd: dollarVol
           });
@@ -229,32 +222,31 @@ async function fetchUSAutoUniverse(includeETF) {
     // keep fallback
   }
 
-  return Array.from(candidates.values()).slice(0, 48);
+  return Array.from(candidates.values()).slice(0, 50);
 }
 
 module.exports = async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
 
   const market = String((req.query && req.query.market) || 'KR').toUpperCase();
-  const includeETF = String((req.query && req.query.includeETF) || '0') === '1';
 
   if (market === 'US') {
-    const usList = await fetchUSAutoUniverse(includeETF);
+    const usList = await fetchUSAutoUniverse();
     return res.status(200).json({
       ok: true,
       market: 'US',
-      source: 'US_AUTO_SCREENER',
+      source: 'US_AUTO_SCREENER_WITH_ETF',
       scannedRaw: usList.length,
       passedCount: usList.length,
-      filterSummary: '$10 초과 · 20만주↑ · 거래대금 $500만↑ · 워런트/우선주 제외',
+      filterSummary: '$10 초과 · 20만주↑ · 거래대금 $500만↑ · ETF 상시 포함 · 워런트/유닛/우선주 제외',
       items: usList
     });
   }
 
   try {
     const [kospiRes, kosdaqRes] = await Promise.allSettled([
-      fetchNaverQuantPage(0, includeETF),
-      fetchNaverQuantPage(1, includeETF)
+      fetchNaverQuantPage(0),
+      fetchNaverQuantPage(1)
     ]);
 
     const merged = [];
@@ -269,16 +261,15 @@ module.exports = async function handler(req, res) {
     }
 
     if (merged.length > 0) {
-      // 거래대금 상위 순 정렬 후 최대 48종목 반환 (2단계 2년치 일봉 정밀 스캔 속도 최적화)
       merged.sort((a, b) => (b.tradingValueWon || 0) - (a.tradingValueWon || 0));
       return res.status(200).json({
         ok: true,
         market: 'KR',
-        source: 'NAVER_SISE_QUANT_LIVE',
+        source: 'NAVER_SISE_QUANT_LIVE_WITH_ETF',
         scannedRaw: totalRaw,
         passedCount: merged.length,
-        filterSummary: '1,000원↑ · 20만주↑ · 거래대금 20억↑ · 관리/환기/투자경고/투자위험/스팩/우선주 제외 (투자주의 허용)',
-        items: merged.slice(0, 48)
+        filterSummary: '1,000원↑ · 20만주↑ · 거래대금 20억↑ · ETF 상시 포함 · 관리/환기/투자경고/투자위험/스팩/우선주 제외 (투자주의 허용)',
+        items: merged.slice(0, 50)
       });
     }
   } catch (e) {
@@ -288,10 +279,10 @@ module.exports = async function handler(req, res) {
   return res.status(200).json({
     ok: true,
     market: 'KR',
-    source: 'KR_LIQUID_FALLBACK',
+    source: 'KR_LIQUID_FALLBACK_WITH_ETF',
     scannedRaw: KR_LIQUID_FALLBACK.length,
     passedCount: KR_LIQUID_FALLBACK.length,
-    filterSummary: '1,000원↑ · 20만주↑ · 거래대금 20억↑ · 우량 주도주 백업 풀',
+    filterSummary: '1,000원↑ · 20만주↑ · 거래대금 20억↑ · ETF 상시 포함 · 우량 주도주 백업 풀',
     items: KR_LIQUID_FALLBACK
   });
 };
