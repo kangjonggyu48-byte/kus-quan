@@ -1,14 +1,10 @@
-// Vercel Serverless Function: /api/chart
-// 한·미 전 종목 실제 일봉 OHLCV(최소 2년치) 및 정확한 전일 대비 등락률 조회 API
-// 수정 사항:
-// 1. 기본 조회 기간(range)을 '2y'(2년치 일봉)로 상향하여 87일 WMA + 3중 EMA 안정화 보장
-// 2. 전일 종가(prevClose)를 1~2년 전 chartPreviousClose가 아닌 실제 어제 종가(candles[n-2].close)로 교정
+// Vercel Serverless Function: /api/chart (v5.0)
+// 한·미 전 종목 실제 일봉 OHLCV (최소 280~500거래일 확보: 7w/ZLSMA 120일 정규화 및 50일 이중 선형회귀 연산 안정화)
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 
 async function fetchYahooChart(symbol, range = '2y') {
   const hosts = ['query1.finance.yahoo.com', 'query2.finance.yahoo.com'];
-  // TEWMA(50/87) 3중 EMA 안정화를 위해 최소 2y(약 500거래일) 확보
   const effectiveRange = ['2y', '5y', 'max'].includes(range) ? range : '2y';
   let lastErr = null;
 
@@ -77,13 +73,11 @@ async function fetchYahooChart(symbol, range = '2y') {
         }
       }
 
-      // 87일 WMA + 20일 안정화(최소 107봉) 검증
-      if (candles.length < 107) {
+      if (candles.length < 120) {
         lastErr = new Error(`Insufficient candle history (${candles.length} bars)`);
         continue;
       }
 
-      // 실시간 장중 현재가 동기화 (새로운 거래일이면 일봉 추가, 동일 날짜면 마지막 봉 갱신)
       const livePrice = Number(meta.regularMarketPrice);
       if (!Number.isNaN(livePrice) && livePrice > 0) {
         const lastBar = candles[candles.length - 1];
@@ -115,14 +109,12 @@ async function fetchYahooChart(symbol, range = '2y') {
         }
       }
 
-      // [버그 수정] 1~2년 전 기준가(chartPreviousClose)가 아닌 바로 어제 종가(candles[n-2].close)로 등락 계산
       const lastBar = candles[candles.length - 1];
       const prevBar = candles.length >= 2 ? candles[candles.length - 2] : lastBar;
       const prevClose = prevBar.close;
       const price = lastBar.close;
       const change = price - prevClose;
       const changePct = prevClose ? (change / prevClose) * 100 : 0;
-
       const displayCode = isKR ? symbol.split('.')[0] : symbol;
 
       return {
@@ -136,8 +128,10 @@ async function fetchYahooChart(symbol, range = '2y') {
         prevClose,
         change,
         changePct,
+        barCount: candles.length,
+        hasMinBars: candles.length >= 280,
         updatedAt: new Date().toISOString(),
-        source: 'YAHOO_LIVE_2Y',
+        source: `YAHOO_LIVE_${candles.length}B`,
         candles
       };
     } catch (e) {
@@ -148,7 +142,6 @@ async function fetchYahooChart(symbol, range = '2y') {
 }
 
 async function fetchNaverKRChart(code) {
-  // 2년치(약 520거래일) 일봉 데이터 요청
   const url = `https://fchart.stock.naver.com/sise.nhn?symbol=${encodeURIComponent(code)}&timeframe=day&count=520&requestType=0`;
   const resp = await fetch(url, {
     headers: { 'User-Agent': UA, 'Referer': 'https://finance.naver.com/' }
@@ -176,14 +169,13 @@ async function fetchNaverKRChart(code) {
     }
   }
 
-  if (candles.length < 107) {
+  if (candles.length < 120) {
     throw new Error('Naver fchart returned insufficient candles');
   }
 
   const nameMatch = xmlText.match(/name="([^"]+)"/);
   const stockName = nameMatch ? nameMatch[1] : code;
 
-  // 어제 종가(candles[n-2].close) 기준 당일 등락 계산
   const lastBar = candles[candles.length - 1];
   const prevBar = candles.length >= 2 ? candles[candles.length - 2] : lastBar;
   const price = lastBar.close;
@@ -202,8 +194,10 @@ async function fetchNaverKRChart(code) {
     prevClose,
     change,
     changePct,
+    barCount: candles.length,
+    hasMinBars: candles.length >= 280,
     updatedAt: new Date().toISOString(),
-    source: 'NAVER_KR_LIVE_2Y',
+    source: `NAVER_LIVE_${candles.length}B`,
     candles
   };
 }
